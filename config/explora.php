@@ -12,6 +12,15 @@ return [
     'telefono' => env('EXPLORA_TELEFONO', '809-555-0000'),
     'direccion' => env('EXPLORA_DIRECCION', 'Santo Domingo, República Dominicana'),
 
+    // Cuenta donde las agencias transfieren el pago de su plan (sale en «Mi plan»).
+    // Son datos de EJEMPLO: cámbialos en .env por la cuenta de verdad.
+    'banco' => [
+        'nombre' => env('EXPLORA_BANCO', 'Banco Popular Dominicano'),
+        'tipo' => env('EXPLORA_BANCO_TIPO', 'Cuenta corriente'),
+        'numero' => env('EXPLORA_BANCO_CUENTA', '000-000000-0'),
+        'titular' => env('EXPLORA_BANCO_TITULAR', 'Explora RD'),
+    ],
+
     // Programa de Python para el reporte de estadísticas (python/reporte.py).
     // En Windows suele ser «python»; en algunos servidores, «python3».
     'python' => env('EXPLORA_PYTHON', 'python'),

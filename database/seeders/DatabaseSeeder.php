@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             SolicitudSeeder::class,
             ResenaSeeder::class,
             FavoritoSeeder::class,
+            PagoSeeder::class,
         ]);
     }
 }

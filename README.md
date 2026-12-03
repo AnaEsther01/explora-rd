@@ -11,8 +11,8 @@ Proyecto de **Ana Esther Hernández Hernández** — 5to A, Politécnico Cristia
 | Para… | Puede… |
 |---|---|
 | **Turistas** | Explorar 12 destinos (también en un **mapa**), buscar excursiones por destino, categoría, tipo, precio y **mejor valoradas**, ver la ficha de cada una, escribir a la agencia por WhatsApp, **solicitar reservas** y cancelarlas, guardar excursiones en **favoritos** ❤️, dejar **reseñas con estrellas** de las excursiones que ya hizo, y pedir **asesorías de viaje** y **renta de vehículos**. |
-| **Agencias** | Tener su **perfil público** (logo, presentación, fotos, videos, contacto y WhatsApp), **publicar excursiones y paquetes**, **confirmar o rechazar reservas** desde su panel privado, y ver cuántas veces guardaron sus excursiones y su **calificación promedio**. |
-| **Administrador** | Gestionar **usuarios y agencias** (crear, editar, suspender, borrar), **destinos** (fotos, descripción, actividades, traducciones y **ubicación en el mapa**), **moderar excursiones y reseñas**, **supervisar todas las reservas**, **atender las solicitudes** de asesoría y renta de vehículos y ver el **reporte de estadísticas con gráficas** (hecho en Python). |
+| **Agencias** | Tener su **perfil público** (logo, presentación, fotos, videos, contacto y WhatsApp), **publicar excursiones y paquetes**, **confirmar o rechazar reservas** desde su panel privado, ver cuántas veces guardaron sus excursiones y su **calificación promedio**, y **pagar su plan** (mensual o anual) desde «Mi plan». |
+| **Administrador** | Gestionar **usuarios y agencias** (crear, editar, suspender, borrar), **destinos** (fotos, descripción, actividades, traducciones y **ubicación en el mapa**), **moderar excursiones y reseñas**, **supervisar todas las reservas**, **atender las solicitudes** de asesoría y renta de vehículos, **aprobar los pagos** de las agencias y cambiar los **precios de los planes**, y ver el **reporte de estadísticas con gráficas** (hecho en Python). |
 
 ## Páginas
 
@@ -29,8 +29,8 @@ Proyecto de **Ana Esther Hernández Hernández** — 5to A, Politécnico Cristia
 | Renta de vehículos | `/renta-de-vehiculos` | Tipos de vehículo, consejos para manejar y formulario de solicitud |
 | Entrar / Registro | `/login`, `/registro` | Inicio de sesión y registro de turista o agencia |
 | Mi cuenta (turista) | `/mi-cuenta` | Reservas, favoritos y solicitudes |
-| Panel de la agencia | `/agencia/panel` | Resumen, perfil, excursiones y reservas |
-| Panel del administrador | `/admin` | Usuarios, destinos, excursiones, reservas, solicitudes, reseñas y **reporte de Python** |
+| Panel de la agencia | `/agencia/panel` | Resumen, perfil, excursiones, reservas y **Mi plan** (`/agencia/plan`) |
+| Panel del administrador | `/admin` | Usuarios, destinos, excursiones, reservas, solicitudes, reseñas, **pagos y planes** y **reporte de Python** |
 
 ## Base de datos
 
@@ -47,14 +47,35 @@ Diagrama también en [`docs/diagrama_entidad_relacion.svg`](docs/diagrama_entida
 | `solicitudes` | Pedidos de **asesoría de viaje** o **renta de vehículo** que atiende el administrador. |
 | `resenas` | Opinión de 1 a 5 estrellas de un turista sobre una excursión que ya hizo. |
 | `favoritos` | Excursiones que un turista guardó con el corazón. |
+| `planes` | Los planes que pagan las agencias: **mensual** (RD$ 1,500) y **anual** (RD$ 15,000, ahorra 2 meses). El administrador cambia los precios. |
+| `pagos` | Cada pago que envía una agencia (plan, monto, número de transferencia y comprobante). El administrador lo aprueba o lo rechaza. |
 
 **Relaciones:**
 - Una agencia publica muchas excursiones (**1:N**) y un destino tiene muchas excursiones (**1:N**).
 - Un turista hace muchas reservas, solicitudes y reseñas (**1:N** cada una), y una excursión recibe muchas reservas y reseñas (**1:N**).
 - Turistas y excursiones se unen por `favoritos`: un turista guarda muchas excursiones y una excursión la guardan muchos turistas (**N:M**).
 - Un turista deja **una sola** reseña y **un solo** favorito por excursión (índice único en la base de datos).
+- Una agencia envía muchos pagos y un plan aparece en muchos pagos (**1:N** cada uno). En `usuarios.plan_vence` se guarda hasta qué día puede publicar la agencia.
 
-Las tablas `solicitudes`, `resenas` y `favoritos`, y la ubicación de los destinos, se agregaron después del diseño del Paso 5.
+Las tablas `solicitudes`, `resenas`, `favoritos`, `planes` y `pagos`, y la ubicación de los destinos, se agregaron después del diseño del Paso 5.
+
+## Planes de las agencias
+
+Las agencias pagan por publicar en Explora RD:
+
+| Plan | Precio | Notas |
+|---|---|---|
+| Prueba gratis | RD$ 0 | Los primeros **30 días** después de registrarse |
+| Mensual | RD$ 1,500 al mes | |
+| Anual | RD$ 15,000 al año | Sale a RD$ 1,250 al mes: **ahorra 2 meses** |
+
+1. La agencia entra a **«Mi plan»**, transfiere a la cuenta del banco que aparece ahí y sube la **foto o PDF del comprobante**.
+2. El administrador lo revisa en **«Pagos y planes»** y lo **aprueba** (el plan se alarga solo; si todavía le quedaban días, los meses nuevos se suman al final) o lo **rechaza** con un motivo.
+3. Si el plan **vence**, las excursiones de la agencia **se ocultan** de la página (nadie las puede ver ni reservar), pero la agencia puede seguir entrando a su panel y atendiendo sus reservas. Siete días antes le sale un aviso.
+
+- Los comprobantes se guardan en una carpeta **privada** (`storage/app/private/comprobantes`): solo el administrador los puede abrir.
+- Los datos de la cuenta del banco se cambian en `.env` (`EXPLORA_BANCO`, `EXPLORA_BANCO_TIPO`, `EXPLORA_BANCO_CUENTA`, `EXPLORA_BANCO_TITULAR`). Los que vienen son **de ejemplo**.
+- Los precios se cambian en el panel del administrador; los pagos ya enviados conservan su precio.
 
 ## Idiomas
 
@@ -119,7 +140,7 @@ Costo aproximado con Claude Opus 5.5: entre 1 y 3 centavos de dólar por pregunt
 php artisan test
 ```
 
-Hay **146 pruebas** de Laravel que revisan las páginas, el registro, los roles, el panel de agencias, las reservas, el panel del administrador, las asesorías y la renta de vehículos, las reseñas, los favoritos, el mapa, la galería, el reporte, el asistente con IA, los idiomas y el recorrido completo del diagrama de flujo. El programa de Python tiene **8 pruebas** más:
+Hay **158 pruebas** de Laravel que revisan las páginas, el registro, los roles, el panel de agencias, los planes y pagos de las agencias, las reservas, el panel del administrador, las asesorías y la renta de vehículos, las reseñas, los favoritos, el mapa, la galería, el reporte, el asistente con IA, los idiomas y el recorrido completo del diagrama de flujo. El programa de Python tiene **8 pruebas** más:
 
 ```bash
 python -m unittest discover -s python -v
@@ -137,7 +158,7 @@ Ver también [`PLAN_DE_PRUEBAS.md`](PLAN_DE_PRUEBAS.md).
 ```
 app/Http/Controllers/        Controladores (páginas, paneles, reservas, solicitudes, reseñas, favoritos, galería)
 app/Http/Middleware/         VerificarRol (revisa el rol), EstablecerIdioma y CabecerasSeguridad
-app/Models/                  Usuario, Destino, Excursion, Reserva, Solicitud, Resena
+app/Models/                  Usuario, Destino, Excursion, Reserva, Solicitud, Resena, Plan, Pago
 app/Notifications/           Correos de reservas y solicitudes
 app/Support/                 Fotos (subir archivos) y Creditos (autores de las fotos)
 database/migrations/         Tablas: usuarios, destinos, excursiones, reservas, solicitudes, resenas, favoritos

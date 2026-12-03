@@ -17,7 +17,7 @@ use Illuminate\Notifications\Notifiable;
  */
 #[Fillable([
     'nombre', 'correo', 'contrasena', 'telefono', 'rol',
-    'nombre_comercial', 'logo', 'descripcion', 'whatsapp', 'direccion', 'fotos', 'videos', 'activo',
+    'nombre_comercial', 'logo', 'descripcion', 'whatsapp', 'direccion', 'fotos', 'videos', 'activo', 'plan_vence',
 ])]
 #[Hidden(['contrasena', 'remember_token'])]
 class Usuario extends Authenticatable
@@ -35,13 +35,60 @@ class Usuario extends Authenticatable
             'fotos' => 'array',       // lista de fotos de la agencia
             'videos' => 'array',      // lista de enlaces de videos
             'activo' => 'boolean',    // false = cuenta suspendida por el administrador
+            'plan_vence' => 'date',   // agencias: último día que pueden publicar
         ];
+    }
+
+    /** Cada agencia nueva recibe sus días de prueba gratis (Plan::DIAS_DE_PRUEBA). */
+    protected static function booted(): void
+    {
+        static::saving(function (Usuario $usuario) {
+            if ($usuario->rol === 'agencia' && ! $usuario->plan_vence) {
+                $usuario->plan_vence = now()->addDays(Plan::DIAS_DE_PRUEBA)->startOfDay();
+            }
+        });
     }
 
     /** Solo las agencias que se pueden mostrar al público (rol agencia y no suspendidas). */
     public function scopeAgenciasPublicas($consulta)
     {
         return $consulta->where('rol', 'agencia')->where('activo', true);
+    }
+
+    /** Agencias con el plan al día (las únicas cuyas excursiones ve el público). */
+    public function scopeConPlanVigente($consulta)
+    {
+        return $consulta->whereDate('plan_vence', '>=', today());
+    }
+
+    // ---------- Plan de la agencia (suscripción) ----------
+
+    /** ¿El plan de la agencia está al día? (los demás roles no pagan: siempre true) */
+    public function planVigente(): bool
+    {
+        if (! $this->esAgencia()) {
+            return true;
+        }
+
+        return $this->plan_vence !== null && $this->plan_vence->gte(today());
+    }
+
+    /** Días que le quedan al plan (0 si ya venció). */
+    public function diasDePlan(): int
+    {
+        return $this->planVigente() && $this->plan_vence ? (int) today()->diffInDays($this->plan_vence) + 1 : 0;
+    }
+
+    /** ¿Está en el periodo de prueba gratis? (todavía no tiene ningún pago aprobado) */
+    public function enPrueba(): bool
+    {
+        return ! $this->pagos()->where('estado', 'aprobado')->exists();
+    }
+
+    /** Una agencia envía muchos pagos (1:N). */
+    public function pagos(): HasMany
+    {
+        return $this->hasMany(Pago::class, 'agencia_id');
     }
 
     // ---------- Ayudas para el perfil de la agencia ----------

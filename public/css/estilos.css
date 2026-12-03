@@ -1156,6 +1156,27 @@ button.pastilla-filtro { font-family: inherit; }
     .asistente-panel { right: 16px; left: 16px; width: auto; bottom: 130px; max-height: calc(100vh - 150px); }
 }
 
+/* ===== Plan de las agencias (suscripción mensual o anual) ===== */
+.estado-plan { border-left: 6px solid var(--turquesa); }
+.estado-plan-aviso { border-left-color: #D9822B; }
+.estado-plan-vencido { border-left-color: #B03030; background: #FFF7F7; }
+.estado-plan-icono { font-size: 2.2rem; color: var(--turquesa); line-height: 1; }
+.estado-plan-aviso .estado-plan-icono { color: #D9822B; }
+.estado-plan-vencido .estado-plan-icono { color: #B03030; }
+.tarjeta-plan { position: relative; height: 100%; border: 1.5px solid #E3ECEE; border-radius: var(--radio); padding: 1.4rem; background: var(--blanco); }
+.tarjeta-plan-destacada { border-color: var(--turquesa); background: var(--arena-clara); }
+.tarjeta-plan-cinta { position: absolute; top: -.75rem; right: 1rem; background: var(--turquesa); color: var(--blanco); font-size: .75rem; font-weight: 600; padding: .25rem .7rem; border-radius: 999px; }
+.tarjeta-plan-nombre { font-family: 'Lora', serif; font-size: 1.3rem; margin-bottom: .3rem; }
+.tarjeta-plan-precio { font-family: 'Lora', serif; font-size: 2rem; font-weight: 700; color: var(--turquesa-oscuro); margin-bottom: .4rem; }
+.tarjeta-plan-precio small { font-family: 'Poppins', sans-serif; font-size: .9rem; font-weight: 400; color: var(--gris-texto); }
+.pasos-pago li { margin-bottom: .6rem; }
+.datos-banco { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; background: var(--turquesa-claro); border-radius: 12px; padding: .8rem 1rem; margin-top: .5rem; }
+.aviso-plan { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; border-radius: 14px; padding: .9rem 1.1rem; }
+.aviso-plan > i { font-size: 1.4rem; }
+.aviso-plan-pronto { background: #FFF3E0; color: #7A4510; }
+.aviso-plan-vencido { background: #FDECEC; color: #8A2323; }
+.precio-plan-admin { max-width: 11rem; }
+
 /* Respeta a quien prefiere menos animaciones */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }

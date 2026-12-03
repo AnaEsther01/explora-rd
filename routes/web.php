@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DestinoAdminController;
 use App\Http\Controllers\Admin\ExcursionAdminController;
+use App\Http\Controllers\Admin\PagoAdminController;
 use App\Http\Controllers\Admin\ReporteAdminController;
 use App\Http\Controllers\Admin\ResenaAdminController;
 use App\Http\Controllers\Admin\SolicitudAdminController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\SolicitudController;
 use App\Http\Controllers\Admin\UsuarioAdminController;
 use App\Http\Controllers\Agencia\ExcursionAgenciaController;
 use App\Http\Controllers\Agencia\PerfilAgenciaController;
+use App\Http\Controllers\Agencia\PlanAgenciaController;
 use App\Http\Controllers\Agencia\ReservaAgenciaController;
 use App\Http\Controllers\ReservaController;
 use App\Http\Controllers\SitemapController;
@@ -148,6 +150,10 @@ Route::middleware(['auth', 'rol:agencia'])->prefix('agencia')->name('agencia.')-
     Route::get('/reservas/{reserva}', [ReservaAgenciaController::class, 'show'])->name('reservas.show');
     Route::patch('/reservas/{reserva}/confirmar', [ReservaAgenciaController::class, 'confirmar'])->name('reservas.confirmar');
     Route::patch('/reservas/{reserva}/rechazar', [ReservaAgenciaController::class, 'rechazar'])->name('reservas.rechazar');
+
+    // Mi plan: precios, cuenta del banco y enviar el comprobante del pago
+    Route::get('/plan', [PlanAgenciaController::class, 'index'])->name('plan');
+    Route::post('/plan', [PlanAgenciaController::class, 'store'])->middleware('throttle:6,1')->name('plan.pagar');
 });
 
 Route::middleware(['auth', 'rol:administrador'])->prefix('admin')->name('admin.')->group(function () {
@@ -190,4 +196,11 @@ Route::middleware(['auth', 'rol:administrador'])->prefix('admin')->name('admin.'
     // Solicitudes de asesoría y renta de vehículos: ver y atender
     Route::get('/solicitudes', [SolicitudAdminController::class, 'index'])->name('solicitudes.index');
     Route::patch('/solicitudes/{solicitud}', [SolicitudAdminController::class, 'update'])->name('solicitudes.update');
+
+    // Pagos de las agencias: ver el comprobante, aprobar o rechazar; y precios de los planes
+    Route::get('/pagos', [PagoAdminController::class, 'index'])->name('pagos.index');
+    Route::get('/pagos/{pago}/comprobante', [PagoAdminController::class, 'comprobante'])->name('pagos.comprobante');
+    Route::patch('/pagos/{pago}/aprobar', [PagoAdminController::class, 'aprobar'])->name('pagos.aprobar');
+    Route::patch('/pagos/{pago}/rechazar', [PagoAdminController::class, 'rechazar'])->name('pagos.rechazar');
+    Route::patch('/planes/{plan}', [PagoAdminController::class, 'actualizarPlan'])->name('planes.update');
 });

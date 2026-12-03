@@ -31,8 +31,9 @@ Usan una base de datos **temporal** en memoria: no tocan `explora_rd`.
 | `ReporteTest.php` | Reporte: estadísticas correctas, datos en JSON, el administrador lo genera y lo ve, aviso si Python falla o si el servidor no deja ejecutarlo, solo el administrador, y una prueba con **Python de verdad** | 9 |
 | `AsistenteTest.php` | Asistente con IA (con un asistente falso, sin gastar): responde, envía solo los mensajes recientes, revisa los datos, sin clave ofrece WhatsApp, error amable, límite por minuto, la IA recibe la información real, el chat no sale en los paneles, modo «Próximamente» sin clave, traducciones | 12 |
 | `FotosEnPublicTest.php` | Hosting sin terminal: con `FOTOS_EN_PUBLIC=true` las fotos van a `public/storage` | 2 |
+| `PlanesTest.php` | Planes de las agencias: precios (mensual y anual), 30 días gratis al registrarse, excursiones ocultas cuando vence el plan (y que no se puedan reservar), enviar el pago con comprobante, aprobar (empieza hoy o se suma al final) y rechazar con motivo, cambiar precios, solo el administrador ve los comprobantes | 12 |
 | `Unit/ExampleTest.php` | Prueba básica de Laravel | 1 |
-| **Total** | | **146 (631 comprobaciones)** — ✅ todas pasan |
+| **Total** | | **158 (707 comprobaciones)** — ✅ todas pasan |
 
 ### Pruebas del programa de Python
 
@@ -92,6 +93,13 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 | EX-07 | Asistente sin clave | Sin `ANTHROPIC_API_KEY` en `.env`: tocar ✨ «Asistente IA · Próximamente» | Se abre el aviso «Muy pronto podrás preguntarle a nuestra IA» con el botón de WhatsApp; no hay caja para escribir | |
 | EX-07 | Asistente con clave | Con el paquete instalado y la clave: preguntar «¿Qué hago en Punta Cana?» | Responde con excursiones reales de Punta Cana y sus enlaces | |
 | EX-07 | Fuera de tema | Preguntar algo que no es de turismo | Explica amablemente que solo ayuda con viajes | |
+| EX-08 | Ver mi plan | Como `info@brisatropical.test`: menú «Mi plan» | «Plan activo», días que quedan, los planes RD$ 1,500/mes y RD$ 15,000/año («Ahorras RD$ 3,000») y la cuenta del banco | |
+| EX-08 | Aviso de vencimiento | Como `contacto@aventurasjarabacoa.test`: abrir el panel | Aviso naranja «Tu prueba gratis vence en 5 días» y «!» junto a «Mi plan» | |
+| EX-08 | Enviar un pago | Como Brisa Tropical: «Mi plan» → elegir plan → subir la foto del comprobante → «Enviar pago» | «¡Recibimos tu pago…!»; en «Mis pagos» sale **Pendiente** y el formulario ya no aparece | |
+| EX-08 | Aprobar un pago | Como administrador: «Pagos y planes» → «Ver comprobante» → «Aprobar» | El pago queda **Aprobado** con sus fechas y el plan de la agencia se alarga | |
+| EX-08 | Rechazar un pago | Como administrador: escribir el motivo → «Rechazar» | La agencia ve **Rechazado** y el motivo en «Mi plan» | |
+| EX-08 | Plan vencido | En phpMyAdmin poner `plan_vence` de una agencia en una fecha pasada | Sus excursiones desaparecen de la página; la agencia ve el aviso rojo pero puede entrar a su panel | |
+| EX-08 | Cambiar precios | Como administrador: «Pagos y planes» → cambiar el precio del plan anual → «Guardar» | La agencia ve el precio nuevo en «Mi plan» | |
 | EX-06 | Los números cambian | Confirmar una reserva como agencia → volver a generar el reporte | Suben «Confirmadas» y los ingresos estimados de esa agencia | |
 
 ---
@@ -122,7 +130,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 
 ## 5. Resultados de la revisión técnica (Etapa 8)
 
-- ✅ 146 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
+- ✅ 158 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
 - ✅ `composer audit`: **ninguna vulnerabilidad** conocida en los paquetes.
 - ✅ `php artisan optimize` funciona (la página está lista para el modo rápido de producción).
 - ✅ Todas las páginas revisadas en computadora y celular: nada se sale de la pantalla y la consola no muestra errores.

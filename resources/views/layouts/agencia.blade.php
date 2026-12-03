@@ -12,6 +12,9 @@
     $pendientesMenu = \App\Models\Reserva::where('estado', 'pendiente')
         ->whereHas('excursion', fn ($q) => $q->where('agencia_id', $agencia->id))
         ->count();
+    // Plan de la agencia: si venció o le quedan pocos días, se avisa
+    $planVigente = $agencia->planVigente();
+    $diasPlan = $agencia->diasDePlan();
 @endphp
 
 @section('contenido')
@@ -68,6 +71,10 @@
                         <i class="bi bi-calendar-check"></i> Reservas
                         @if ($pendientesMenu) <small class="contador-menu">{{ $pendientesMenu }}</small> @endif
                     </a>
+                    <a href="{{ route('agencia.plan') }}" class="{{ $seccion === 'plan' ? 'activo' : '' }}">
+                        <i class="bi bi-gem"></i> Mi plan
+                        @if (! $planVigente || $diasPlan <= 7) <small class="contador-menu">!</small> @endif
+                    </a>
                 </nav>
                 <a href="{{ route('agencia.excursiones.create') }}" class="btn btn-turquesa w-100 mt-3">
                     <i class="bi bi-plus-lg"></i> Nueva excursión
@@ -75,6 +82,20 @@
             </aside>
 
             <div class="col-lg-9">
+                {{-- Aviso del plan (en todas las páginas menos en «Mi plan», que ya lo muestra) --}}
+                @if ($seccion !== 'plan' && (! $planVigente || $diasPlan <= 7))
+                    <div class="aviso-plan {{ $planVigente ? 'aviso-plan-pronto' : 'aviso-plan-vencido' }} mb-4" role="alert">
+                        <i class="bi {{ $planVigente ? 'bi-hourglass-split' : 'bi-exclamation-octagon-fill' }}"></i>
+                        <span>
+                            @if ($planVigente)
+                                Tu {{ $agencia->enPrueba() ? 'prueba gratis' : 'plan' }} vence en {{ $diasPlan === 1 ? '1 día' : $diasPlan.' días' }} ({{ $agencia->plan_vence->format('d/m/Y') }}). Renueva para que tus excursiones sigan visibles.
+                            @else
+                                Tu plan venció: <strong>tus excursiones no se ven en la página.</strong>
+                            @endif
+                        </span>
+                        <a href="{{ route('agencia.plan') }}" class="btn btn-sm btn-turquesa ms-auto text-nowrap">Ver planes</a>
+                    </div>
+                @endif
                 @yield('panel')
             </div>
         </div>

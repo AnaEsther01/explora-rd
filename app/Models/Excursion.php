@@ -73,13 +73,14 @@ class Excursion extends Model
 
     /**
      * Solo las excursiones que el público puede ver:
-     * marcadas como disponibles y de una agencia que no esté suspendida.
+     * marcadas como disponibles y de una agencia que no esté suspendida
+     * y que tenga su plan al día (si el plan venció, sus excursiones se ocultan).
      * Uso: Excursion::publicas()->get()
      */
     public function scopePublicas($consulta)
     {
         return $consulta->where('disponible', true)
-            ->whereHas('agencia', fn ($a) => $a->where('activo', true));
+            ->whereHas('agencia', fn ($a) => $a->where('activo', true)->conPlanVigente());
     }
 
     /**
@@ -129,7 +130,7 @@ class Excursion extends Model
     /** ¿Esta excursión se puede mostrar y reservar? */
     public function esPublica(): bool
     {
-        return $this->disponible && (bool) $this->agencia?->activo;
+        return $this->disponible && (bool) $this->agencia?->activo && $this->agencia->planVigente();
     }
 
     /** La agencia (usuario con rol «agencia») que la publica. */

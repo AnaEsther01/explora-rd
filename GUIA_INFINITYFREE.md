@@ -117,6 +117,7 @@ No hay terminal para `php artisan explora:crear-admin`, así que se hace así:
 | Problema | Qué hacer |
 |---|---|
 | Página en blanco o «500» | Revisa la versión de PHP (8.3+) y que `.env` y `vendor` se hayan subido completos. Mira `storage/logs/` en FileZilla. |
+| «500» y falta `vendor/composer/autoload_static.php` | El «Zip & Extract» del Gestor de archivos **no extrae archivos de más de 1 MB**. El script ya crea el autoload sin optimizar (unos 32 KB) y al final avisa si queda algún archivo de más de 1 MB: súbelo aparte a su carpeta (por ejemplo `htdocs/vendor/composer/`). |
 | «Error al conectar con la base de datos» | Revisa `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en el `.env` del servidor. En InfinityFree el host **no** es `127.0.0.1`. |
 | La página sale sin colores ni fotos | Revisa `APP_URL` en `.env` (con tu subdominio exacto). |
 | No puedo iniciar sesión (vuelve a pedir entrar) | Si la página todavía abre con `http`, pon `SESSION_SECURE_COOKIE=false`. |

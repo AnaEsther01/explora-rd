@@ -8,7 +8,8 @@
     $seccion = trim($__env->yieldContent('seccion', 'resumen'));
     $pendientesMenu = \App\Models\Reserva::where('estado', 'pendiente')->count();
     $solicitudesMenu = \App\Models\Solicitud::where('estado', 'pendiente')->count();
-    $contadores = ['reservas' => $pendientesMenu, 'solicitudes' => $solicitudesMenu];
+    $pagosMenu = \App\Models\Pago::where('estado', 'pendiente')->count();
+    $contadores = ['reservas' => $pendientesMenu, 'solicitudes' => $solicitudesMenu, 'pagos' => $pagosMenu];
     $menu = [
         'resumen' => ['Resumen', 'bi-grid-1x2', route('admin.panel')],
         'usuarios' => ['Usuarios y agencias', 'bi-people', route('admin.usuarios.index')],
@@ -17,6 +18,7 @@
         'reservas' => ['Reservas', 'bi-calendar2-check', route('admin.reservas')],
         'solicitudes' => ['Asesorías y vehículos', 'bi-chat-heart', route('admin.solicitudes.index')],
         'resenas' => ['Reseñas', 'bi-star', route('admin.resenas.index')],
+        'pagos' => ['Pagos y planes', 'bi-cash-coin', route('admin.pagos.index')],
         'reporte' => ['Reporte (Python)', 'bi-bar-chart-line', route('admin.reporte')],
     ];
 @endphp

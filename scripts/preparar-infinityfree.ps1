@@ -37,15 +37,29 @@ if ($LASTEXITCODE -ge 8) { throw "robocopy falló (código $LASTEXITCODE)" }
 foreach ($c in 'storage\logs', 'storage\framework\sessions', 'storage\framework\views', 'storage\framework\cache\data',
                'storage\app\public', 'storage\app\private', 'storage\app\reportes', 'public\storage') {
     New-Item -ItemType Directory -Force (Join-Path $destino $c) | Out-Null
+    # El FTP no crea carpetas vacías: cada una lleva un archivo pequeño para que exista en el servidor
+    [IO.File]::WriteAllText((Join-Path $destino "$c\.gitignore"), "*`n!.gitignore`n")
 }
 Remove-Item (Join-Path $destino 'bootstrap\cache\*.php') -Force -ErrorAction SilentlyContinue
 
 Write-Host "2/5 Quitando de vendor los paquetes que solo sirven para programar (pruebas)..." -ForegroundColor Cyan
 Push-Location $destino
 try {
-    # No descarga nada: solo quita los paquetes de desarrollo que ya están en vendor
-    composer install --no-dev --optimize-autoloader --no-interaction --quiet
+    # No descarga nada: solo quita los paquetes de desarrollo que ya están en vendor.
+    # --no-plugins: el complemento php-http/discovery (viene con el paquete de la IA) intenta
+    # conectarse a internet al final y en algunas redes se queda pegado; la página no lo necesita.
+    # Se hace en dos pasos (en uno solo, con el paquete de la IA, se quedaba pegado):
+    # 1) quitar los paquetes de desarrollo, 2) crear la lista de clases (autoload).
+    composer install --no-dev --no-autoloader --no-scripts --no-interaction --no-plugins --quiet
     if ($LASTEXITCODE -ne 0) { throw 'composer install --no-dev falló' }
+    # Autoload SIN optimizar: el optimizado crea autoload_static.php y autoload_classmap.php
+    # de más de 1 MB, y el «Zip & Extract» de InfinityFree no extrae archivos tan grandes
+    # (la página daba error 500). Sin optimizar pesan unos 32 KB y 11 KB, y la página funciona igual.
+    # Solo se cambia la copia de composer.json que está en publicar\, no la del proyecto.
+    composer config optimize-autoloader false --no-interaction --no-plugins
+    if ($LASTEXITCODE -ne 0) { throw 'composer config falló' }
+    composer dump-autoload --no-dev --no-interaction --no-plugins --quiet
+    if ($LASTEXITCODE -ne 0) { throw 'composer dump-autoload falló' }
 } finally { Pop-Location }
 
 Write-Host "3/5 Creando .htaccess y el .env de producción..." -ForegroundColor Cyan
@@ -55,6 +69,10 @@ Write-Host "3/5 Creando .htaccess y el .env de producción..." -ForegroundColor 
 # Explora RD: todo pasa por la carpeta public/
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Siempre con candado: si alguien entra con http://, lo manda a https://
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
@@ -99,8 +117,8 @@ DB_PASSWORD=CAMBIAR_la_contrasena_de_la_cuenta
 SESSION_DRIVER=file
 SESSION_LIFETIME=120
 SESSION_ENCRYPT=true
-# Ponlo en true cuando la página abra con candado (https)
-SESSION_SECURE_COOKIE=false
+# true: la sesión solo viaja con candado (https); el .htaccess ya manda todo a https
+SESSION_SECURE_COOKIE=true
 SESSION_PATH=/
 SESSION_DOMAIN=null
 
@@ -159,6 +177,13 @@ Compress-Archive -Path "$destino\*", "$destino\.htaccess", "$destino\.env" -Dest
 
 $archivos = (Get-ChildItem $destino -Recurse -File -Force | Measure-Object).Count
 Write-Host "`nListo: $archivos archivos en publicar\explora-rd" -ForegroundColor Green
+
+# Aviso: el «Zip & Extract» de InfinityFree no extrae archivos de más de 1 MB (hay que subirlos aparte)
+$grandes = Get-ChildItem $destino -Recurse -File -Force | Where-Object { $_.Length -gt 1MB }
+if ($grandes) {
+    Write-Host "`nAtención: estos archivos pesan más de 1 MB. Súbelos aparte con el Gestor de archivos:" -ForegroundColor Yellow
+    $grandes | ForEach-Object { Write-Host ("   {0}  ({1} MB)" -f $_.FullName.Substring($destino.Length + 1), [math]::Round($_.Length / 1MB, 1)) -ForegroundColor Yellow }
+}
 Write-Host "Zip:   publicar\explora-rd-infinityfree.zip ($([math]::Round((Get-Item $zip).Length/1MB,1)) MB)" -ForegroundColor Green
 Write-Host "SQL:   publicar\base_de_datos.sql" -ForegroundColor Green
 Write-Host "Sigue la guía GUIA_INFINITYFREE.md`n"
