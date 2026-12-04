@@ -55,6 +55,10 @@ Route::get('/destinos/{destino}', [DestinoController::class, 'show'])->name('des
 // Excursiones: catálogo con buscador y ficha de cada excursión
 Route::get('/excursiones', [ExcursionController::class, 'index'])->name('excursiones.index');
 Route::get('/excursiones/{excursion}', [ExcursionController::class, 'show'])->name('excursiones.show');
+// Cupos que quedan para una fecha (la ficha lo consulta al elegir la fecha)
+Route::get('/excursiones/{excursion}/cupos', [ReservaController::class, 'cupos'])
+    ->middleware('throttle:60,1')
+    ->name('excursiones.cupos');
 
 // Agencias: lista y perfil público de cada agencia (ej.: /agencias/2)
 Route::get('/agencias', [AgenciaController::class, 'index'])->name('agencias.index');

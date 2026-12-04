@@ -1156,6 +1156,11 @@ button.pastilla-filtro { font-family: inherit; }
     .asistente-panel { right: 16px; left: 16px; width: auto; bottom: 130px; max-height: calc(100vh - 150px); }
 }
 
+/* ===== Cupo por fecha en la ficha de la excursión ===== */
+.aviso-cupos { display: block; margin-top: .4rem; font-size: .82rem; color: var(--turquesa-oscuro); }
+.aviso-cupos-pocos { color: #A65E14; font-weight: 600; }
+.aviso-cupos-lleno { color: #B03030; font-weight: 600; }
+
 /* ===== Sobre nosotros: la cita de quien creó Explora RD ===== */
 .cita-fundadora { background: var(--arena-clara); border-left: 5px solid var(--turquesa); border-radius: 0 var(--radio) var(--radio) 0; padding: 1.2rem 1.4rem; margin: 1.4rem 0; }
 .cita-fundadora blockquote { margin: 0; }

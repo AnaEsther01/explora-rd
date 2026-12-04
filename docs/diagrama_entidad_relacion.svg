@@ -34,10 +34,10 @@
 <text class="etq" x="960" y="650" paint-order="stroke" stroke="#fff" stroke-width="6">está en</text>
 <text class="card" x="1080" y="520" paint-order="stroke" stroke="#fff" stroke-width="5">1</text>
 <text class="card" x="880" y="820" paint-order="stroke" stroke="#fff" stroke-width="5">N</text>
-<path class="linea" d="M 1250 640 V 550"/>
-<text class="etq" x="1262" y="600" paint-order="stroke" stroke="#fff" stroke-width="6">tiene</text>
-<text class="card" x="1228" y="632" paint-order="stroke" stroke="#fff" stroke-width="5">1</text>
-<text class="card" x="1228" y="576" paint-order="stroke" stroke="#fff" stroke-width="5">N</text>
+<path class="linea" d="M 1250 640 V 584"/>
+<text class="etq" x="1262" y="618" paint-order="stroke" stroke="#fff" stroke-width="6">tiene</text>
+<text class="card" x="1228" y="634" paint-order="stroke" stroke="#fff" stroke-width="5">1</text>
+<text class="card" x="1228" y="610" paint-order="stroke" stroke="#fff" stroke-width="5">N</text>
 <g>
 <rect x="40" y="200" width="300" height="386" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
 <rect x="40" y="200" width="300" height="46" fill="#0E8A92" stroke="#0B3C49" stroke-width="2"/>
@@ -136,7 +136,7 @@
 <text class="campo" x="584" y="871">created_at</text>
 </g>
 <g>
-<rect x="1100" y="200" width="300" height="352" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
+<rect x="1100" y="200" width="300" height="386" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
 <rect x="1100" y="200" width="300" height="46" fill="#0E8A92" stroke="#0B3C49" stroke-width="2"/>
 <text class="titulo" x="1250" y="230" text-anchor="middle">excursiones</text>
 <text class="campo" x="1114" y="269">🔑 id (PK)</text>
@@ -155,7 +155,10 @@
 <line x1="1100" y1="484" x2="1400" y2="484" stroke="#0B3C49" stroke-width="1.2"/>
 <text class="campo" x="1114" y="507">duracion</text>
 <line x1="1100" y1="518" x2="1400" y2="518" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="541">disponible</text>
+<text class="campo" x="1114" y="541">cupo_diario</text>
+<text x="1386" y="541" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
+<line x1="1100" y1="552" x2="1400" y2="552" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="575">disponible</text>
 </g>
 <g>
 <rect x="1100" y="640" width="300" height="284" fill="#fff" stroke="#0B3C49" stroke-width="2"/>

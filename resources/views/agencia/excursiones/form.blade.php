@@ -109,6 +109,14 @@
                                class="form-control @error('ubicacion') is-invalid @enderror" placeholder="Ej.: Bayahíbe, La Altagracia">
                         @error('ubicacion') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
+                    <div class="col-md-4">
+                        <label for="cupo_diario" class="form-label">Cupo por día <span class="text-muted fw-normal">(opcional)</span></label>
+                        <input type="number" id="cupo_diario" name="cupo_diario" min="1" max="500" step="1"
+                               value="{{ old('cupo_diario', $excursion->cupo_diario) }}"
+                               class="form-control @error('cupo_diario') is-invalid @enderror" placeholder="Ej.: 40">
+                        @error('cupo_diario') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        <small class="text-muted">Máximo de personas por fecha. Vacío = sin límite.</small>
+                    </div>
                 </div>
             </div>
         </div>

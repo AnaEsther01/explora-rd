@@ -6,6 +6,7 @@ use App\Models\Excursion;
 use App\Models\Reserva;
 use App\Notifications\NuevaReservaNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Reservas del turista: solicitar una reserva y cancelarla.
@@ -40,13 +41,32 @@ class ReservaController extends Controller
             return back()->withInput()->with('error', __('Ya tienes una reserva de esta excursión para esa fecha. Revísala en «Mi cuenta».'));
         }
 
-        $reserva = $turista->reservas()->create([
-            'excursion_id' => $excursion->id,
-            'fecha' => $datos['fecha'],
-            'cantidad_personas' => $datos['cantidad_personas'],
-            'comentario' => $datos['comentario'] ?? null,
-            'estado' => 'pendiente',
-        ]);
+        // Cupo por fecha: se revisa y se guarda dentro de una transacción con candado,
+        // para que dos turistas que reservan al mismo tiempo no pasen del cupo.
+        $reserva = DB::transaction(function () use ($excursion, $turista, $datos) {
+            $excursion = Excursion::whereKey($excursion->id)->lockForUpdate()->first();
+            $libres = $excursion->cuposLibres($datos['fecha']);
+
+            if ($libres !== null && $datos['cantidad_personas'] > $libres) {
+                return null;
+            }
+
+            return $turista->reservas()->create([
+                'excursion_id' => $excursion->id,
+                'fecha' => $datos['fecha'],
+                'cantidad_personas' => $datos['cantidad_personas'],
+                'comentario' => $datos['comentario'] ?? null,
+                'estado' => 'pendiente',
+            ]);
+        });
+
+        if (! $reserva) {
+            $libres = $excursion->cuposLibres($datos['fecha']);
+
+            return back()->withInput()->withErrors(['cantidad_personas' => $libres === 0
+                ? __('Esa fecha ya está llena. Elige otra fecha o escríbele a la agencia por WhatsApp.')
+                : trans_choice('Solo queda :count cupo para esa fecha.|Solo quedan :count cupos para esa fecha.', $libres)]);
+        }
 
         // Aviso por correo a la agencia. Si el correo falla, la reserva igual queda guardada
         // y el error se anota en storage/logs/laravel.log.
@@ -58,6 +78,25 @@ class ReservaController extends Controller
 
         return redirect()->route('turista.panel')
             ->with('exito', __('¡Listo! Tu solicitud para «:titulo» fue enviada. La agencia te confirmará pronto.', ['titulo' => $excursion->titulo]));
+    }
+
+    /**
+     * /excursiones/{slug}/cupos?fecha=2026-12-20 — cuántos cupos quedan para esa fecha.
+     * Lo usa la ficha para avisar «Quedan 5 cupos» al elegir la fecha.
+     */
+    public function cupos(Request $request, Excursion $excursion)
+    {
+        abort_unless($excursion->esPublica(), 404);
+
+        $fecha = $request->date('fecha');
+        if (! $fecha) {
+            return response()->json(['error' => true], 422);
+        }
+
+        return response()->json([
+            'limite' => $excursion->cupo_diario,
+            'libres' => $excursion->cuposLibres($fecha->format('Y-m-d')),
+        ]);
     }
 
     /** El turista cancela su propia reserva (si la fecha todavía no llega). */

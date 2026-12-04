@@ -500,5 +500,11 @@
     "Mis lugares favoritos son Bahía de las Águilas y Las Terrenas, en Samaná: sus paisajes, su comida, sus playas y sus atardeceres me recuerdan por qué vale la pena mostrarle al mundo nuestra isla.": "My favorite places are Bahía de las Águilas and Las Terrenas, in Samaná: their landscapes, their food, their beaches and their sunsets remind me why it's worth showing our island to the world.",
     "Las Terrenas, Samaná": "Las Terrenas, Samaná",
     "Nuestro sueño:": "Our dream:",
-    "que cada visitante encuentre su lugar favorito en República Dominicana y que cada agencia dominicana, grande o pequeña, tenga un espacio para brillar.": "that every visitor finds their favorite place in the Dominican Republic, and that every Dominican agency, big or small, has a space to shine."
+    "que cada visitante encuentre su lugar favorito en República Dominicana y que cada agencia dominicana, grande o pequeña, tenga un espacio para brillar.": "that every visitor finds their favorite place in the Dominican Republic, and that every Dominican agency, big or small, has a space to shine.",
+    "Esa fecha ya está llena. Elige otra fecha o escríbele a la agencia por WhatsApp.": "That date is already full. Choose another date or message the agency on WhatsApp.",
+    "Solo queda :count cupo para esa fecha.|Solo quedan :count cupos para esa fecha.": "Only :count spot left for that date.|Only :count spots left for that date.",
+    "Máximo :count persona por día.|Máximo :count personas por día.": "Up to :count person per day.|Up to :count people per day.",
+    "Quedan :count cupos para esa fecha.": ":count spots left for that date.",
+    "Queda 1 cupo para esa fecha.": "1 spot left for that date.",
+    "Esa fecha ya está llena. Elige otra fecha.": "That date is already full. Choose another date."
 }

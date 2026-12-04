@@ -151,6 +151,7 @@ class ExcursionAgenciaController extends Controller
             'precio' => ['required', 'numeric', 'min:0', 'max:99999999'],
             'duracion' => ['nullable', 'string', 'max:50'],
             'ubicacion' => ['nullable', 'string', 'max:150'],
+            'cupo_diario' => ['nullable', 'integer', 'min:1', 'max:500'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'disponible' => ['nullable', 'boolean'],
             'quitar_foto' => ['nullable', 'boolean'],

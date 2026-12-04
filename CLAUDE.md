@@ -53,7 +53,7 @@ Hay una sola tabla `usuarios`, con un campo `rol` que puede ser `turista`, `agen
 Usa estos nombres en español, igual que en la documentación del proyecto.
 - `usuarios`: id, nombre, correo (único), contrasena, telefono, rol. Si es agencia: nombre_comercial, logo, descripcion, whatsapp, direccion.
 - `destinos`: id, nombre, provincia, descripcion, tipo (playa/montaña/ciudad), foto, latitud, longitud (para el mapa).
-- `excursiones`: id, agencia_id (FK → usuarios), destino_id (FK → destinos), tipo (excursion/circuito/paquete), titulo, descripcion, precio DECIMAL(10,2), duracion, ubicacion, disponible.
+- `excursiones`: id, agencia_id (FK → usuarios), destino_id (FK → destinos), tipo (excursion/circuito/paquete), titulo, descripcion, precio DECIMAL(10,2), duracion, ubicacion, cupo_diario (máximo de personas por fecha; NULL = sin límite, agregado el 04/12/2026), disponible.
 - `reservas`: id, usuario_id (FK → usuarios), excursion_id (FK → excursiones), fecha, cantidad_personas, estado (pendiente/confirmada/cancelada), comentario.
 - Tablas agregadas después del diseño del Paso 5:
   - `solicitudes`: id, usuario_id (FK → usuarios), servicio (asesoria/vehiculo), lugar, fecha_inicio, fecha_fin, cantidad_personas, tipo_vehiculo, telefono, mensaje, estado (pendiente/atendida/cancelada), respuesta. Las atiende el administrador.
@@ -81,6 +81,7 @@ Usa estos nombres en español, igual que en la documentación del proyecto.
 11. **Agregado después:** reseñas con estrellas, favoritos (corazón), mapa de destinos (`/destinos` y cada destino), página de galería (`/galeria`, con créditos leídos de `public/img/CREDITOS.txt`) y páginas `/asesorias` y `/renta-de-vehiculos` con formulario.
 12. **Planes de las agencias (02/12/2026):** «Mi plan» en el panel de la agencia (precios, cuenta del banco, enviar comprobante, historial) y «Pagos y planes» en el del administrador (aprobar/rechazar, ver comprobante, cambiar precios). Pago por transferencia que confirma el administrador; si el plan vence, `Excursion::publicas()` oculta sus excursiones (la agencia sigue entrando a su panel). Aviso 7 días antes. Pruebas en `PlanesTest`.
 13. **Páginas legales (04/12/2026):** `/terminos-y-condiciones` y `/politica-de-privacidad` (`LegalController`). El texto está escrito en `resources/views/legal/textos/{es,en,fr}/` (no usa `__()`); si cambia algo de la página que afecte a los datos o a las reglas (pagos, cookies, servicios externos), actualizar los 3 idiomas y `LegalController::ACTUALIZADO`. Enlaces en el pie, el registro y el sitemap. Pruebas en `LegalTest`. Es un texto modelo: antes de usarla con clientes reales, que lo revise un abogado.
+14. **Cupos por fecha (04/12/2026):** la agencia pone «Cupo por día» en cada excursión (vacío = sin límite). `Excursion::cuposLibres($fecha)` suma las reservas pendientes y confirmadas de ese día; `ReservaController::store` lo revisa dentro de una transacción con `lockForUpdate`. La ficha muestra el máximo y, al elegir la fecha, pregunta a `GET /excursiones/{slug}/cupos?fecha=` cuántos quedan. Pruebas en `CuposTest`.
 
 ## Etapas de trabajo
 1. Preparación del entorno (Laravel, MySQL, herramientas) ✅
@@ -105,5 +106,5 @@ Publicar gratis (preparado): InfinityFree con subdominio gratis. `scripts\prepar
 Pendiente (solo si lo pido): decidir si se borran `resources/views/welcome.blade.php` y `database/database.sqlite` (no se usan).
 
 ## Pruebas
-- `php artisan test` debe pasar completo antes de dar algo por terminado (161 pruebas de Laravel y 8 de Python al 04/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
+- `php artisan test` debe pasar completo antes de dar algo por terminado (168 pruebas de Laravel y 8 de Python al 04/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
 - Al agregar una función, agregar sus pruebas en `tests/Feature/` y actualizar `PLAN_DE_PRUEBAS.md`.

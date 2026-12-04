@@ -208,6 +208,30 @@ document.addEventListener('DOMContentLoaded', () => {
             total.textContent = 'RD$ ' + (precio * Number(selectPersonas.value)).toLocaleString('en-US', { maximumFractionDigits: 0 });
         });
 
+        // Cupo por fecha: al elegir la fecha, pregunta cuántos cupos quedan y lo avisa
+        const avisoCupos = document.getElementById('avisoCupos');
+        if (avisoCupos && campoFecha.dataset.cupos) {
+            const revisarCupos = async () => {
+                if (!campoFecha.value) return;
+                try {
+                    const respuesta = await fetch(campoFecha.dataset.cupos + '?fecha=' + encodeURIComponent(campoFecha.value),
+                        { headers: { Accept: 'application/json' } });
+                    if (!respuesta.ok) return;
+                    const { libres } = await respuesta.json();
+                    if (libres === null) return;
+                    avisoCupos.classList.toggle('aviso-cupos-lleno', libres === 0);
+                    avisoCupos.classList.toggle('aviso-cupos-pocos', libres > 0 && libres <= 5);
+                    const texto = libres === 0 ? T.cuposLleno : (libres === 1 ? T.cuposQuedaUno : T.cuposQuedan.replace(':count', libres));
+                    avisoCupos.innerHTML = '<i class="bi bi-people"></i> ';
+                    avisoCupos.append(texto);
+                } catch (e) {
+                    // Sin conexión: se queda el aviso del máximo por día; al reservar se revisa igual
+                }
+            };
+            campoFecha.addEventListener('change', revisarCupos);
+            revisarCupos();
+        }
+
         // «Solicitar reserva» envía el formulario; «Consultar por WhatsApp» abre WhatsApp
         document.getElementById('btnConsultaWhatsapp').addEventListener('click', () => {
             let mensaje = T.consulta.replace(':titulo', formConsulta.dataset.titulo);

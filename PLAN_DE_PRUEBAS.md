@@ -34,7 +34,8 @@ Usan una base de datos **temporal** en memoria: no tocan `explora_rd`.
 | `PlanesTest.php` | Planes de las agencias: precios (mensual y anual), 30 días gratis al registrarse, excursiones ocultas cuando vence el plan (y que no se puedan reservar), enviar el pago con comprobante, aprobar (empieza hoy o se suma al final) y rechazar con motivo, cambiar precios, solo el administrador ve los comprobantes | 12 |
 | `Unit/ExampleTest.php` | Prueba básica de Laravel | 1 |
 | `LegalTest.php` | Términos y condiciones y Política de privacidad en español, inglés y francés; enlaces en el pie, el registro y el mapa del sitio | 3 |
-| **Total** | | **161 (730 comprobaciones)** — ✅ todas pasan |
+| `CuposTest.php` | Cupo por fecha: cupos libres (las canceladas no cuentan), reservar con cupo, no pasar del cupo y decir cuántos quedan, fecha llena, aviso y consulta de cupos en la ficha, la agencia pone o quita el cupo | 7 |
+| **Total** | | **168 (752 comprobaciones)** — ✅ todas pasan |
 
 ### Pruebas del programa de Python
 
@@ -100,6 +101,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 | EX-08 | Aprobar un pago | Como administrador: «Pagos y planes» → «Ver comprobante» → «Aprobar» | El pago queda **Aprobado** con sus fechas y el plan de la agencia se alarga | |
 | EX-08 | Rechazar un pago | Como administrador: escribir el motivo → «Rechazar» | La agencia ve **Rechazado** y el motivo en «Mi plan» | |
 | EX-08 | Plan vencido | En phpMyAdmin poner `plan_vence` de una agencia en una fecha pasada | Sus excursiones desaparecen de la página; la agencia ve el aviso rojo pero puede entrar a su panel | |
+| EX-09 | Cupo por fecha | Como agencia: editar el Catamarán y poner «Cupo por día» = 3 → como turista, elegir una fecha y 4 personas → «Solicitar reserva» | La ficha dice «Quedan 3 cupos para esa fecha» y no deja reservar: «Solo quedan 3 cupos para esa fecha» | |
 | EX-08 | Cambiar precios | Como administrador: «Pagos y planes» → cambiar el precio del plan anual → «Guardar» | La agencia ve el precio nuevo en «Mi plan» | |
 | EX-06 | Los números cambian | Confirmar una reserva como agencia → volver a generar el reporte | Suben «Confirmadas» y los ingresos estimados de esa agencia | |
 
@@ -131,7 +133,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 
 ## 5. Resultados de la revisión técnica (Etapa 8)
 
-- ✅ 161 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
+- ✅ 168 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
 - ✅ `composer audit`: **ninguna vulnerabilidad** conocida en los paquetes.
 - ✅ `php artisan optimize` funciona (la página está lista para el modo rápido de producción).
 - ✅ Todas las páginas revisadas en computadora y celular: nada se sale de la pantalla y la consola no muestra errores.

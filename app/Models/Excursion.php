@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
  */
 #[Fillable([
     'agencia_id', 'destino_id', 'tipo', 'categoria', 'titulo', 'slug', 'descripcion',
-    'precio', 'duracion', 'ubicacion', 'foto', 'disponible',
+    'precio', 'duracion', 'ubicacion', 'cupo_diario', 'foto', 'disponible',
 ])]
 class Excursion extends Model
 {
@@ -45,7 +45,26 @@ class Excursion extends Model
         return [
             'precio' => 'decimal:2',
             'disponible' => 'boolean',
+            'cupo_diario' => 'integer', // null = sin límite de personas por día
         ];
+    }
+
+    /**
+     * Cupos libres para una fecha: el cupo diario menos las personas de las reservas
+     * pendientes y confirmadas de ese día. Devuelve null si la excursión no tiene límite.
+     */
+    public function cuposLibres(string $fecha): ?int
+    {
+        if ($this->cupo_diario === null) {
+            return null;
+        }
+
+        $ocupados = (int) $this->reservas()
+            ->whereDate('fecha', $fecha)
+            ->whereIn('estado', ['pendiente', 'confirmada'])
+            ->sum('cantidad_personas');
+
+        return max(0, $this->cupo_diario - $ocupados);
     }
 
     /** Antes de guardar, crea el slug a partir del título si no tiene. */

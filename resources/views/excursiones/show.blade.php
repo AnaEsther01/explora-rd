@@ -201,8 +201,16 @@
                         <div class="mb-3">
                             <label for="consultaFecha" class="form-label">{{ __('Fecha') }}</label>
                             <input type="date" class="form-control @error('fecha') is-invalid @enderror" id="consultaFecha" name="fecha"
-                                   min="{{ $manana }}" value="{{ old('fecha', $fecha) }}" required>
+                                   min="{{ $manana }}" value="{{ old('fecha', $fecha) }}" required
+                                   @if ($excursion->cupo_diario) data-cupos="{{ route('excursiones.cupos', $excursion) }}" @endif>
                             @error('fecha') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            @if ($excursion->cupo_diario)
+                                {{-- Cupo por fecha: al elegir la fecha, app.js pregunta cuántos cupos quedan --}}
+                                <small class="aviso-cupos" id="avisoCupos" aria-live="polite">
+                                    <i class="bi bi-people"></i>
+                                    {{ trans_choice('Máximo :count persona por día.|Máximo :count personas por día.', $excursion->cupo_diario) }}
+                                </small>
+                            @endif
                         </div>
                         <div class="mb-3">
                             <label for="consultaPersonas" class="form-label">{{ __('Personas') }}</label>

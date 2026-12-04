@@ -73,6 +73,7 @@ class ExcursionSeeder extends Seeder
                 'destino_id' => $destino('Punta Cana'),
                 'tipo' => 'excursion',
                 'titulo' => 'Catamarán a isla Saona',
+                'cupo_diario' => 40, // máximo de personas por día
                 'descripcion' => 'Navega en catamarán hasta isla Saona, para en la piscina natural y disfruta de un almuerzo buffet en la playa.',
                 'precio' => 5900,
                 'duracion' => 'Día completo',
@@ -84,6 +85,7 @@ class ExcursionSeeder extends Seeder
                 'destino_id' => $destino('Punta Cana'),
                 'tipo' => 'excursion',
                 'titulo' => 'Buggies y playa Macao',
+                'cupo_diario' => 12, // máximo de personas por día
                 'descripcion' => 'Recorre caminos rurales en buggy, visita una cueva con agua cristalina y termina en playa Macao.',
                 'precio' => 3800,
                 'duracion' => '4 horas',
