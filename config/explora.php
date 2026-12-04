@@ -12,6 +12,15 @@ return [
     'telefono' => env('EXPLORA_TELEFONO', '809-555-0000'),
     'direccion' => env('EXPLORA_DIRECCION', 'Santo Domingo, República Dominicana'),
 
+    // Monedas para mostrar los precios a los turistas. Las agencias SIEMPRE cobran en pesos (RD$);
+    // dólares y euros son una guía aproximada. «tasa» = cuántos pesos vale 1 unidad.
+    // Estas son las tasas de inicio: el administrador las cambia en «Pagos y planes».
+    'monedas' => [
+        'DOP' => ['simbolo' => 'RD$', 'nombre' => 'Pesos dominicanos', 'tasa' => 1],
+        'USD' => ['simbolo' => 'US$', 'nombre' => 'Dólares', 'tasa' => (float) env('EXPLORA_TASA_USD', 63)],
+        'EUR' => ['simbolo' => '€', 'nombre' => 'Euros', 'tasa' => (float) env('EXPLORA_TASA_EUR', 72)],
+    ],
+
     // Cuenta donde las agencias transfieren el pago de su plan (sale en «Mi plan»).
     // Son datos de EJEMPLO: cámbialos en .env por la cuenta de verdad.
     'banco' => [

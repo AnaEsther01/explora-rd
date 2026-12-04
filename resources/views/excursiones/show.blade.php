@@ -41,7 +41,7 @@
                     <div><i class="bi bi-clock"></i><span>{{ __('Duración') }}</span><strong>{{ $excursion->duracion ?: __('Consultar') }}</strong></div>
                     <div><i class="bi bi-geo-alt"></i><span>{{ __('Ubicación') }}</span><strong>{{ $excursion->ubicacion ?: $excursion->destino->nombre }}</strong></div>
                     <div><i class="bi bi-signpost-split"></i><span>{{ __('Tipo') }}</span><strong>{{ $excursion->nombreTipo() }}</strong></div>
-                    <div><i class="bi bi-tag"></i><span>{{ __('Precio') }}</span><strong>{{ $excursion->precioFormateado() }}</strong></div>
+                    <div><i class="bi bi-tag"></i><span>{{ __('Precio') }}</span><strong>{{ $excursion->precioVisible() }}</strong></div>
                 </div>
 
                 <h2 class="subtitulo-lora mt-5 mb-3">{{ __('Descripción') }}</h2>
@@ -176,8 +176,15 @@
                 <div class="caja-reserva">
                     <div class="caja-reserva-precio">
                         <small>{{ __('Desde') }}</small>
-                        <strong>{{ $excursion->precioFormateado() }}</strong>
+                        <strong>{{ $excursion->precioVisible() }}</strong>
                         <small>{{ __('por persona') }}</small>
+                        @if (\App\Support\Monedas::actual() !== \App\Support\Monedas::PREDETERMINADA)
+                            {{-- En dólares o euros el precio es aproximado: la agencia cobra en pesos --}}
+                            <small class="caja-reserva-moneda">
+                                <i class="bi bi-info-circle"></i>
+                                {{ __('Precio aproximado. La agencia cobra en pesos dominicanos: :precio por persona.', ['precio' => $excursion->precioFormateado()]) }}
+                            </small>
+                        @endif
                         @if ($excursion->totalResenas())
                             <a href="#resenas" class="caja-reserva-valoracion">
                                 <i class="bi bi-star-fill"></i> {{ number_format($excursion->promedioEstrellas(), 1) }}
@@ -215,7 +222,9 @@
                         <div class="mb-3">
                             <label for="consultaPersonas" class="form-label">{{ __('Personas') }}</label>
                             <select class="form-select @error('cantidad_personas') is-invalid @enderror" id="consultaPersonas" name="cantidad_personas"
-                                    data-precio="{{ (float) $excursion->precio }}">
+                                    data-precio="{{ (float) $excursion->precio }}"
+                                    data-tasa="{{ \App\Support\Monedas::todas()[\App\Support\Monedas::actual()]['tasa'] }}"
+                                    data-simbolo="{{ \App\Support\Monedas::todas()[\App\Support\Monedas::actual()]['simbolo'] }}">
                                 @for ($i = 1; $i <= 15; $i++)
                                     <option value="{{ $i }}" @selected($personasElegidas === $i)>{{ trans_choice(':count persona|:count personas', $i) }}</option>
                                 @endfor
@@ -232,7 +241,7 @@
                         @endif
                         <div class="caja-reserva-total">
                             <span>{{ __('Total estimado') }}</span>
-                            <strong id="totalEstimado">RD$ {{ number_format($excursion->precio * $personasElegidas, 0, '.', ',') }}</strong>
+                            <strong id="totalEstimado">{{ \App\Support\Monedas::formatear((float) $excursion->precio * $personasElegidas) }}</strong>
                         </div>
 
                         @if ($puedeReservar)

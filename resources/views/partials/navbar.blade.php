@@ -34,6 +34,27 @@
             </ul>
 
             <div class="d-flex align-items-center gap-2 menu-acciones">
+                {{-- Selector de moneda: cómo se ven los precios (las agencias cobran en pesos) --}}
+                @php
+                    $monedas = \App\Support\Monedas::todas();
+                    $monedaActual = \App\Support\Monedas::actual();
+                @endphp
+                <div class="dropdown">
+                    <button class="btn btn-pastilla dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            aria-label="{{ __('Moneda') }}: {{ __($monedas[$monedaActual]['nombre']) }}">
+                        <i class="bi bi-cash-coin"></i> {{ $monedas[$monedaActual]['simbolo'] }}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        @foreach ($monedas as $codigo => $moneda)
+                            <li>
+                                <a class="dropdown-item {{ $codigo === $monedaActual ? 'active' : '' }}" href="{{ route('moneda', $codigo) }}" rel="nofollow">
+                                    <strong>{{ $moneda['simbolo'] }}</strong> {{ __($moneda['nombre']) }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
                 {{-- Selector de idioma --}}
                 <div class="dropdown">
                     <button class="btn btn-pastilla dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"

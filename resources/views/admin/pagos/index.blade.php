@@ -48,6 +48,39 @@
     @endforeach
 </div>
 
+{{-- ===== Tasas de cambio para los turistas ===== --}}
+@php $monedas = \App\Support\Monedas::todas(); @endphp
+<div class="caja-panel mb-4">
+    <h2 class="caja-lateral-titulo">Tasas de cambio para los turistas</h2>
+    <p class="small text-muted">Los turistas pueden ver los precios en dólares o euros (botón RD$ / US$ / € del menú). Es solo una guía:
+        las agencias cobran siempre en pesos. Revisa la tasa del día en tu banco y escríbela aquí.
+        @if (\App\Support\Monedas::actualizado())
+            Última actualización: {{ \Illuminate\Support\Carbon::parse(\App\Support\Monedas::actualizado())->format('d/m/Y H:i') }}.
+        @else
+            <strong>Todavía usa las tasas de ejemplo: actualízalas.</strong>
+        @endif
+    </p>
+    <form method="POST" action="{{ route('admin.tasas.update') }}" class="row g-2 align-items-end">
+        @csrf
+        @method('PATCH')
+        <div class="col-sm-4">
+            <label class="form-label small mb-1" for="tasaUSD">1 dólar (US$) = RD$</label>
+            <input type="number" id="tasaUSD" name="USD" min="1" max="10000" step="0.01" required
+                   value="{{ old('USD', $monedas['USD']['tasa']) }}" class="form-control form-control-sm @error('USD') is-invalid @enderror">
+            @error('USD') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+        <div class="col-sm-4">
+            <label class="form-label small mb-1" for="tasaEUR">1 euro (€) = RD$</label>
+            <input type="number" id="tasaEUR" name="EUR" min="1" max="10000" step="0.01" required
+                   value="{{ old('EUR', $monedas['EUR']['tasa']) }}" class="form-control form-control-sm @error('EUR') is-invalid @enderror">
+            @error('EUR') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+        <div class="col-sm-4">
+            <button type="submit" class="btn btn-turquesa btn-sm w-100"><i class="bi bi-check2"></i> Guardar tasas</button>
+        </div>
+    </form>
+</div>
+
 {{-- ===== Pagos ===== --}}
 <div class="caja-panel">
     <h2 class="caja-lateral-titulo">Pagos de las agencias</h2>

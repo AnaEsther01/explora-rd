@@ -82,6 +82,7 @@ Usa estos nombres en español, igual que en la documentación del proyecto.
 12. **Planes de las agencias (02/12/2026):** «Mi plan» en el panel de la agencia (precios, cuenta del banco, enviar comprobante, historial) y «Pagos y planes» en el del administrador (aprobar/rechazar, ver comprobante, cambiar precios). Pago por transferencia que confirma el administrador; si el plan vence, `Excursion::publicas()` oculta sus excursiones (la agencia sigue entrando a su panel). Aviso 7 días antes. Pruebas en `PlanesTest`.
 13. **Páginas legales (04/12/2026):** `/terminos-y-condiciones` y `/politica-de-privacidad` (`LegalController`). El texto está escrito en `resources/views/legal/textos/{es,en,fr}/` (no usa `__()`); si cambia algo de la página que afecte a los datos o a las reglas (pagos, cookies, servicios externos), actualizar los 3 idiomas y `LegalController::ACTUALIZADO`. Enlaces en el pie, el registro y el sitemap. Pruebas en `LegalTest`. Es un texto modelo: antes de usarla con clientes reales, que lo revise un abogado.
 14. **Cupos por fecha (04/12/2026):** la agencia pone «Cupo por día» en cada excursión (vacío = sin límite). `Excursion::cuposLibres($fecha)` suma las reservas pendientes y confirmadas de ese día; `ReservaController::store` lo revisa dentro de una transacción con `lockForUpdate`. La ficha muestra el máximo y, al elegir la fecha, pregunta a `GET /excursiones/{slug}/cupos?fecha=` cuántos quedan. Pruebas en `CuposTest`.
+15. **Precios en dólares y euros (04/12/2026):** botón RD$ / US$ / € en el menú (`/moneda/{codigo}`, se guarda en la sesión). `App\Support\Monedas` convierte y formatea; `Excursion::precioVisible()` en las páginas públicas (los paneles y el asistente siguen en RD$ con `precioFormateado()`). Las agencias cobran SIEMPRE en pesos; en US$/€ la ficha dice que es aproximado. Las tasas las escribe el administrador en «Pagos y planes» y se guardan en `storage/app/private/tasas.json` (si no existe, `config/explora.php` → `monedas`). Pruebas en `MonedasTest`.
 
 ## Etapas de trabajo
 1. Preparación del entorno (Laravel, MySQL, herramientas) ✅
@@ -106,5 +107,5 @@ Publicar gratis (preparado): InfinityFree con subdominio gratis. `scripts\prepar
 Pendiente (solo si lo pido): decidir si se borran `resources/views/welcome.blade.php` y `database/database.sqlite` (no se usan).
 
 ## Pruebas
-- `php artisan test` debe pasar completo antes de dar algo por terminado (168 pruebas de Laravel y 8 de Python al 04/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
+- `php artisan test` debe pasar completo antes de dar algo por terminado (176 pruebas de Laravel y 8 de Python al 04/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
 - Al agregar una función, agregar sus pruebas en `tests/Feature/` y actualizar `PLAN_DE_PRUEBAS.md`.

@@ -511,5 +511,10 @@
     "Máximo :count persona por día.|Máximo :count personas por día.": "Maximum :count personne par jour.|Maximum :count personnes par jour.",
     "Quedan :count cupos para esa fecha.": "Il reste :count places pour cette date.",
     "Queda 1 cupo para esa fecha.": "Il reste 1 place pour cette date.",
-    "Esa fecha ya está llena. Elige otra fecha.": "Cette date est déjà complète. Choisissez une autre date."
+    "Esa fecha ya está llena. Elige otra fecha.": "Cette date est déjà complète. Choisissez une autre date.",
+    "Moneda": "Devise",
+    "Pesos dominicanos": "Pesos dominicains",
+    "Dólares": "Dollars US",
+    "Euros": "Euros",
+    "Precio aproximado. La agencia cobra en pesos dominicanos: :precio por persona.": "Prix approximatif. L'agence facture en pesos dominicains : :precio par personne."
 }

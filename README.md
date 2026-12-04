@@ -10,7 +10,7 @@ Proyecto de **Ana Esther Hernández Hernández** — 5to A, Politécnico Cristia
 
 | Para… | Puede… |
 |---|---|
-| **Turistas** | Explorar 12 destinos (también en un **mapa**), buscar excursiones por destino, categoría, tipo, precio y **mejor valoradas**, ver la ficha de cada una, escribir a la agencia por WhatsApp, **solicitar reservas** y cancelarlas, guardar excursiones en **favoritos** ❤️, dejar **reseñas con estrellas** de las excursiones que ya hizo, y pedir **asesorías de viaje** y **renta de vehículos**. |
+| **Turistas** | Explorar 12 destinos (también en un **mapa**), buscar excursiones por destino, categoría, tipo, precio y **mejor valoradas**, ver la ficha de cada una, escribir a la agencia por WhatsApp, **solicitar reservas** y cancelarlas, ver los precios en **pesos, dólares o euros**, guardar excursiones en **favoritos** ❤️, dejar **reseñas con estrellas** de las excursiones que ya hizo, y pedir **asesorías de viaje** y **renta de vehículos**. |
 | **Agencias** | Tener su **perfil público** (logo, presentación, fotos, videos, contacto y WhatsApp), **publicar excursiones y paquetes** (con un **cupo de personas por día**), **confirmar o rechazar reservas** desde su panel privado, ver cuántas veces guardaron sus excursiones y su **calificación promedio**, y **pagar su plan** (mensual o anual) desde «Mi plan». |
 | **Administrador** | Gestionar **usuarios y agencias** (crear, editar, suspender, borrar), **destinos** (fotos, descripción, actividades, traducciones y **ubicación en el mapa**), **moderar excursiones y reseñas**, **supervisar todas las reservas**, **atender las solicitudes** de asesoría y renta de vehículos, **aprobar los pagos** de las agencias y cambiar los **precios de los planes**, y ver el **reporte de estadísticas con gráficas** (hecho en Python). |
 
@@ -141,7 +141,7 @@ Costo aproximado con Claude Opus 5.5: entre 1 y 3 centavos de dólar por pregunt
 php artisan test
 ```
 
-Hay **168 pruebas** de Laravel que revisan las páginas, el registro, los roles, el panel de agencias, los planes y pagos de las agencias, las reservas, el panel del administrador, las asesorías y la renta de vehículos, las reseñas, los favoritos, el mapa, la galería, el reporte, el asistente con IA, los idiomas y el recorrido completo del diagrama de flujo. El programa de Python tiene **8 pruebas** más:
+Hay **176 pruebas** de Laravel que revisan las páginas, el registro, los roles, el panel de agencias, los planes y pagos de las agencias, las reservas, el panel del administrador, las asesorías y la renta de vehículos, las reseñas, los favoritos, el mapa, la galería, el reporte, el asistente con IA, los idiomas y el recorrido completo del diagrama de flujo. El programa de Python tiene **8 pruebas** más:
 
 ```bash
 python -m unittest discover -s python -v

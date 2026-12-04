@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Pago;
 use App\Models\Plan;
 use App\Models\Usuario;
+use App\Support\Monedas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -86,6 +87,19 @@ class PagoAdminController extends Controller
         $pago->update(['estado' => 'rechazado', 'nota' => $datos['nota']]);
 
         return back()->with('exito', 'Pago #'.$pago->id.' rechazado.');
+    }
+
+    /** Tasas de cambio para mostrar los precios en dólares y euros a los turistas. */
+    public function actualizarTasas(Request $request)
+    {
+        $datos = $request->validate([
+            'USD' => ['required', 'numeric', 'min:1', 'max:10000'],
+            'EUR' => ['required', 'numeric', 'min:1', 'max:10000'],
+        ], [], ['USD' => 'tasa del dólar', 'EUR' => 'tasa del euro']);
+
+        Monedas::guardarTasas($datos);
+
+        return back()->with('exito', 'Tasas guardadas: 1 US$ = RD$ '.$datos['USD'].' · 1 € = RD$ '.$datos['EUR'].'.');
     }
 
     /** Cambiar el precio de un plan (los pagos ya enviados conservan su precio). */

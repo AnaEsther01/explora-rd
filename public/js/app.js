@@ -203,9 +203,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const campoFecha = document.getElementById('consultaFecha');
         const total = document.getElementById('totalEstimado');
         const precio = Number(selectPersonas.dataset.precio);
+        // Moneda elegida en el menú: el precio está en pesos y se divide entre la tasa (1 si son pesos)
+        const tasa = Number(selectPersonas.dataset.tasa) || 1;
+        const simbolo = selectPersonas.dataset.simbolo || 'RD$';
 
         selectPersonas.addEventListener('change', () => {
-            total.textContent = 'RD$ ' + (precio * Number(selectPersonas.value)).toLocaleString('en-US', { maximumFractionDigits: 0 });
+            const monto = Math.round(precio * Number(selectPersonas.value) / tasa);
+            total.textContent = simbolo + ' ' + monto.toLocaleString('en-US', { maximumFractionDigits: 0 });
         });
 
         // Cupo por fecha: al elegir la fecha, pregunta cuántos cupos quedan y lo avisa
@@ -215,7 +219,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!campoFecha.value) return;
                 try {
                     const respuesta = await fetch(campoFecha.dataset.cupos + '?fecha=' + encodeURIComponent(campoFecha.value),
-                        { headers: { Accept: 'application/json' } });
+                        // «X-Requested-With» avisa a Laravel que es una consulta interna:
+                        // así no la guarda como «la última página visitada» (para volver atrás al cambiar idioma o moneda)
+                        { headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
                     if (!respuesta.ok) return;
                     const { libres } = await respuesta.json();
                     if (libres === null) return;

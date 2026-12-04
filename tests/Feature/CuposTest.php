@@ -112,6 +112,20 @@ class CuposTest extends TestCase
         $this->getJson(route('excursiones.cupos', $excursion))->assertStatus(422);   // falta la fecha
     }
 
+    public function test_la_consulta_de_cupos_no_cambia_la_pagina_a_la_que_se_vuelve(): void
+    {
+        $excursion = $this->excursion(40);
+        $ficha = route('excursiones.show', $excursion);
+
+        $this->get($ficha);
+        // Así la manda app.js: como consulta interna
+        $this->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
+            ->getJson(route('excursiones.cupos', $excursion).'?fecha='.$this->fecha());
+
+        // Al cambiar el idioma o la moneda, se vuelve a la ficha (no a la consulta de cupos)
+        $this->get('/moneda/USD')->assertRedirect($ficha);
+    }
+
     public function test_sin_cupo_la_ficha_no_muestra_el_aviso(): void
     {
         $excursion = Excursion::where('slug', 'rafting-en-el-rio-yaque-del-norte')->firstOrFail();

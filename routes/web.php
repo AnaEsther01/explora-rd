@@ -45,6 +45,15 @@ Route::get('/idioma/{codigo}', function (string $codigo) {
     return redirect()->back(fallback: route('inicio'));
 })->name('idioma');
 
+// Cambiar la moneda en que se ven los precios (DOP, USD, EUR) y volver a la misma página
+Route::get('/moneda/{codigo}', function (string $codigo) {
+    if (\App\Support\Monedas::existe($codigo)) {
+        session(['moneda' => $codigo]);
+    }
+
+    return redirect()->back(fallback: route('inicio'));
+})->name('moneda');
+
 // Mapa del sitio para Google y otros buscadores
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
@@ -212,4 +221,6 @@ Route::middleware(['auth', 'rol:administrador'])->prefix('admin')->name('admin.'
     Route::patch('/pagos/{pago}/aprobar', [PagoAdminController::class, 'aprobar'])->name('pagos.aprobar');
     Route::patch('/pagos/{pago}/rechazar', [PagoAdminController::class, 'rechazar'])->name('pagos.rechazar');
     Route::patch('/planes/{plan}', [PagoAdminController::class, 'actualizarPlan'])->name('planes.update');
+    // Tasas de cambio para ver los precios en dólares y euros
+    Route::patch('/tasas', [PagoAdminController::class, 'actualizarTasas'])->name('tasas.update');
 });

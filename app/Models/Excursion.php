@@ -202,6 +202,12 @@ class Excursion extends Model
         return 'RD$ '.number_format((float) $this->precio, 0, '.', ',');
     }
 
+    /** Precio en la moneda que eligió el turista (RD$, US$ o €). Ej.: «US$ 94». */
+    public function precioVisible(): string
+    {
+        return \App\Support\Monedas::formatear((float) $this->precio);
+    }
+
     /** Número de WhatsApp de la agencia (o el general de Explora RD). */
     public function whatsappAgencia(): string
     {
