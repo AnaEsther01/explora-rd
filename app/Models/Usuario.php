@@ -46,7 +46,29 @@ class Usuario extends Authenticatable
             if ($usuario->rol === 'agencia' && ! $usuario->plan_vence) {
                 $usuario->plan_vence = now()->addDays(Plan::DIAS_DE_PRUEBA)->startOfDay();
             }
+
+            // Candado de la dueña: su cuenta siempre es administradora y está activa
+            if ($usuario->exists && static::esCorreoDeLaDuena($usuario->getOriginal('correo'))
+                && ($usuario->rol !== 'administrador' || ! $usuario->activo)) {
+                return false; // no se guarda el cambio
+            }
         });
+
+        // Candado de la dueña: su cuenta no se puede borrar desde ninguna parte del código
+        static::deleting(fn (Usuario $usuario) => $usuario->esDuena() ? false : null);
+    }
+
+    /** ¿Es la cuenta de la dueña de Explora RD? (su correo está en .env: EXPLORA_CORREO_DUENA) */
+    public function esDuena(): bool
+    {
+        return static::esCorreoDeLaDuena($this->getOriginal('correo') ?? $this->correo);
+    }
+
+    private static function esCorreoDeLaDuena(?string $correo): bool
+    {
+        $duena = trim((string) config('explora.duena'));
+
+        return $duena !== '' && $correo !== null && strcasecmp($duena, trim($correo)) === 0;
     }
 
     /** Solo las agencias que se pueden mostrar al público (rol agencia y no suspendidas). */

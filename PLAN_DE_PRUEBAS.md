@@ -36,7 +36,8 @@ Usan una base de datos **temporal** en memoria: no tocan `explora_rd`.
 | `LegalTest.php` | Términos y condiciones y Política de privacidad en español, inglés y francés; enlaces en el pie, el registro y el mapa del sitio | 3 |
 | `CuposTest.php` | Cupo por fecha: cupos libres (las canceladas no cuentan), reservar con cupo, no pasar del cupo y decir cuántos quedan, fecha llena, aviso y consulta de cupos en la ficha, la agencia pone o quita el cupo, la consulta de cupos no cambia la página a la que se vuelve | 8 |
 | `MonedasTest.php` | Precios en RD$, US$ o €: pesos por defecto, conversión, la moneda elegida se recuerda, aviso de precio aproximado, reservar sigue en pesos, el administrador cambia las tasas | 7 |
-| **Total** | | **176 (783 comprobaciones)** — ✅ todas pasan |
+| `DuenaTest.php` | Cuenta de la dueña protegida: nadie la borra, suspende ni edita (otro administrador), ella no pierde el rol ni cambia su correo, candado en el modelo, los demás usuarios siguen normal, etiqueta «👑 Dueña» | 7 |
+| **Total** | | **183 (814 comprobaciones)** — ✅ todas pasan |
 
 ### Pruebas del programa de Python
 
@@ -136,7 +137,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 
 ## 5. Resultados de la revisión técnica (Etapa 8)
 
-- ✅ 176 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
+- ✅ 183 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
 - ✅ `composer audit`: **ninguna vulnerabilidad** conocida en los paquetes.
 - ✅ `php artisan optimize` funciona (la página está lista para el modo rápido de producción).
 - ✅ Todas las páginas revisadas en computadora y celular: nada se sale de la pantalla y la consola no muestra errores.

@@ -57,10 +57,14 @@
                 </thead>
                 <tbody>
                     @foreach ($usuarios as $u)
-                        @php $soyYo = $u->id === auth()->id(); @endphp
+                        @php
+                            $soyYo = $u->id === auth()->id();
+                            $esDuena = $u->esDuena();   // cuenta protegida: no se borra ni se suspende
+                        @endphp
                         <tr class="{{ $u->activo ? '' : 'fila-oculta' }}">
                             <td>
-                                <strong class="d-block">{{ $u->nombreVisible() }} @if ($soyYo) <small class="text-muted">(tú)</small> @endif</strong>
+                                <strong class="d-block">{{ $u->nombreVisible() }} @if ($soyYo) <small class="text-muted">(tú)</small> @endif
+                                    @if ($esDuena) <span class="etiqueta-duena" title="Cuenta protegida: no se puede borrar ni suspender">👑 Dueña</span> @endif</strong>
                                 <small class="text-muted text-break">{{ $u->correo }}</small>
                             </td>
                             <td><span class="etiqueta-rol rol-{{ $u->rol }}">{{ ucfirst($u->rol) }}</span></td>
@@ -74,7 +78,7 @@
                                 @endif
                             </td>
                             <td>
-                                @if ($soyYo)
+                                @if ($soyYo || $esDuena)
                                     <span class="estado estado-confirmada"><i class="bi bi-check-circle"></i> Activa</span>
                                 @else
                                     <form method="POST" action="{{ route('admin.usuarios.activo', $u) }}"
@@ -91,8 +95,13 @@
                                 @if ($u->esAgencia() && $u->activo)
                                     <a href="{{ route('agencias.show', $u) }}" class="btn-icono" target="_blank" rel="noopener" title="Ver perfil público"><i class="bi bi-eye"></i></a>
                                 @endif
-                                <a href="{{ route('admin.usuarios.edit', $u) }}" class="btn-icono" title="Editar"><i class="bi bi-pencil"></i></a>
-                                @unless ($soyYo)
+                                @if (! $esDuena || $soyYo)
+                                    <a href="{{ route('admin.usuarios.edit', $u) }}" class="btn-icono" title="Editar"><i class="bi bi-pencil"></i></a>
+                                @endif
+                                @if ($esDuena)
+                                    <span class="btn-icono" title="Cuenta protegida"><i class="bi bi-shield-lock-fill"></i></span>
+                                @endif
+                                @unless ($soyYo || $esDuena)
                                     <form method="POST" action="{{ route('admin.usuarios.destroy', $u) }}" class="d-inline"
                                           onsubmit="return confirm('¿Borrar la cuenta de {{ addslashes($u->nombreVisible()) }}? Esta acción no se puede deshacer.')">
                                         @csrf

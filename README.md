@@ -141,7 +141,7 @@ Costo aproximado con Claude Opus 5.5: entre 1 y 3 centavos de dólar por pregunt
 php artisan test
 ```
 
-Hay **176 pruebas** de Laravel que revisan las páginas, el registro, los roles, el panel de agencias, los planes y pagos de las agencias, las reservas, el panel del administrador, las asesorías y la renta de vehículos, las reseñas, los favoritos, el mapa, la galería, el reporte, el asistente con IA, los idiomas y el recorrido completo del diagrama de flujo. El programa de Python tiene **8 pruebas** más:
+Hay **183 pruebas** de Laravel que revisan las páginas, el registro, los roles, el panel de agencias, los planes y pagos de las agencias, las reservas, el panel del administrador, las asesorías y la renta de vehículos, las reseñas, los favoritos, el mapa, la galería, el reporte, el asistente con IA, los idiomas y el recorrido completo del diagrama de flujo. El programa de Python tiene **8 pruebas** más:
 
 ```bash
 python -m unittest discover -s python -v

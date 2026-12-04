@@ -1156,6 +1156,9 @@ button.pastilla-filtro { font-family: inherit; }
     .asistente-panel { right: 16px; left: 16px; width: auto; bottom: 130px; max-height: calc(100vh - 150px); }
 }
 
+/* ===== Etiqueta de la cuenta de la dueña (protegida) ===== */
+.etiqueta-duena { display: inline-block; margin-left: .35rem; padding: .1rem .5rem; border-radius: 999px; background: var(--arena); color: var(--azul); font-size: .72rem; font-weight: 600; vertical-align: middle; }
+
 /* ===== Precio en dólares o euros: aviso de que es aproximado ===== */
 .caja-reserva-moneda { display: block; margin-top: .5rem; font-size: .76rem; line-height: 1.4; opacity: .85; }
 

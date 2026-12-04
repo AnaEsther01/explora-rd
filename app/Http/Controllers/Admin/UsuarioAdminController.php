@@ -64,14 +64,27 @@ class UsuarioAdminController extends Controller
             ->with('exito', 'Se creó la cuenta de '.$usuario->nombreVisible().'.');
     }
 
-    public function edit(Usuario $usuario)
+    public function edit(Request $request, Usuario $usuario)
     {
+        if ($respuesta = $this->soloLaDuenaSeEdita($request, $usuario)) {
+            return $respuesta;
+        }
+
         return view('admin.usuarios.form', ['usuario' => $usuario, 'roles' => self::ROLES]);
     }
 
     public function update(Request $request, Usuario $usuario)
     {
+        if ($respuesta = $this->soloLaDuenaSeEdita($request, $usuario)) {
+            return $respuesta;
+        }
+
         $datos = $this->validar($request, $usuario);
+
+        // La dueña siempre es administradora y su correo es el de .env (si cambiara, perdería la protección)
+        if ($usuario->esDuena() && ($datos['rol'] !== 'administrador' || strcasecmp($datos['correo'], $usuario->correo) !== 0)) {
+            return back()->withInput()->with('error', 'La cuenta de la dueña siempre es administradora y su correo no se cambia aquí (está en EXPLORA_CORREO_DUENA del .env).');
+        }
 
         // Un administrador no puede quitarse a sí mismo el rol (se quedaría fuera del panel)
         if ($usuario->id === $request->user()->id && $datos['rol'] !== 'administrador') {
@@ -96,6 +109,9 @@ class UsuarioAdminController extends Controller
     /** Suspender o reactivar una cuenta. */
     public function cambiarActivo(Request $request, Usuario $usuario)
     {
+        if ($usuario->esDuena()) {
+            return back()->with('error', 'La cuenta de la dueña de Explora RD no se puede suspender.');
+        }
         if ($usuario->id === $request->user()->id) {
             return back()->with('error', 'No puedes suspender tu propia cuenta.');
         }
@@ -110,6 +126,9 @@ class UsuarioAdminController extends Controller
     /** Borrar una cuenta (solo si no tiene reservas que se perderían). */
     public function destroy(Request $request, Usuario $usuario)
     {
+        if ($usuario->esDuena()) {
+            return back()->with('error', 'La cuenta de la dueña de Explora RD no se puede borrar.');
+        }
         if ($usuario->id === $request->user()->id) {
             return back()->with('error', 'No puedes borrar tu propia cuenta.');
         }
@@ -138,6 +157,17 @@ class UsuarioAdminController extends Controller
     }
 
     // ---------- Ayudas ----------
+
+    /** Solo la dueña puede abrir o cambiar su propia cuenta (otro administrador, no). */
+    private function soloLaDuenaSeEdita(Request $request, Usuario $usuario)
+    {
+        if ($usuario->esDuena() && $usuario->id !== $request->user()->id) {
+            return redirect()->route('admin.usuarios.index')
+                ->with('error', 'La cuenta de la dueña de Explora RD solo la puede editar ella misma.');
+        }
+
+        return null;
+    }
 
     private function validar(Request $request, ?Usuario $usuario = null): array
     {

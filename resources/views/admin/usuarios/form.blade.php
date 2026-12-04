@@ -31,6 +31,8 @@
                 <label for="rolAdmin" class="form-label">Rol</label>
                 <select id="rolAdmin" name="rol" class="form-select @error('rol') is-invalid @enderror">
                     @foreach ($roles as $clave => $texto)
+                        {{-- La dueña siempre es administradora --}}
+                        @continue($usuario->exists && $usuario->esDuena() && $clave !== 'administrador')
                         <option value="{{ $clave }}" @selected($rolActual === $clave)>{{ $texto }}</option>
                     @endforeach
                 </select>
@@ -45,8 +47,11 @@
             <div class="col-md-7">
                 <label for="correo" class="form-label">Correo electrónico</label>
                 <input type="email" id="correo" name="correo" maxlength="100" value="{{ old('correo', $usuario->correo) }}"
-                       class="form-control @error('correo') is-invalid @enderror">
+                       class="form-control @error('correo') is-invalid @enderror" @readonly($usuario->exists && $usuario->esDuena())>
                 @error('correo') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                @if ($usuario->exists && $usuario->esDuena())
+                    <small class="text-muted"><i class="bi bi-shield-lock-fill"></i> Cuenta de la dueña: el correo está protegido (EXPLORA_CORREO_DUENA en .env).</small>
+                @endif
             </div>
             <div class="col-md-5">
                 <label for="telefono" class="form-label">Teléfono <span class="opcional">(opcional)</span></label>

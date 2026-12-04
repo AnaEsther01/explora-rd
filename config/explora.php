@@ -12,6 +12,10 @@ return [
     'telefono' => env('EXPLORA_TELEFONO', '809-555-0000'),
     'direccion' => env('EXPLORA_DIRECCION', 'Santo Domingo, República Dominicana'),
 
+    // Correo de la DUEÑA de Explora RD: su cuenta no se puede borrar, suspender ni dejar de ser
+    // administradora, y solo ella la puede editar. Va en .env (no en el código) porque es un dato privado.
+    'duena' => env('EXPLORA_CORREO_DUENA'),
+
     // Monedas para mostrar los precios a los turistas. Las agencias SIEMPRE cobran en pesos (RD$);
     // dólares y euros son una guía aproximada. «tasa» = cuántos pesos vale 1 unidad.
     // Estas son las tasas de inicio: el administrador las cambia en «Pagos y planes».
