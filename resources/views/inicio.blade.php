@@ -218,14 +218,34 @@
      ========================================================= --}}
 <section id="nosotros" class="seccion">
     <div class="container">
-        <div class="row g-4 g-lg-5 align-items-center">
-            <div class="col-lg-5">
+        <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-6">
                 <span class="seccion-etiqueta">{{ __('Sobre nosotros') }}</span>
-                <h2 class="seccion-titulo">{{ __('Un solo lugar para descubrir República Dominicana') }}</h2>
-                <p class="seccion-texto">{{ __('Explora RD nace para que cualquier persona pueda descubrir lugares increíbles, encontrar excursiones y contactar directamente con agencias turísticas, desde la computadora o el celular.') }}</p>
-                <p class="seccion-texto">{{ __('Queremos que los turistas vivan experiencias auténticas y que las agencias locales tengan un espacio para promocionarse sin crear una página web desde cero.') }}</p>
+                <h2 class="seccion-titulo">{{ __('Nació del amor por nuestra isla') }}</h2>
+                <p class="seccion-texto">{{ __('Explora RD nació de una idea sencilla: que conocer República Dominicana sea tan fácil como enamorarse de ella. La información de destinos y excursiones estaba repartida en muchas páginas y redes sociales; aquí la reunimos en un solo lugar, en tu computadora o tu celular.') }}</p>
+                <p class="seccion-texto">{{ __('La creó Ana Esther Hernández Hernández, estudiante del Politécnico Cristiano James Davis, pensando en los turistas que quieren vivir el país de verdad y en las agencias locales que merecen darse a conocer.') }}</p>
+
+                {{-- Los lugares favoritos de quien creó Explora RD --}}
+                <figure class="cita-fundadora">
+                    <blockquote>
+                        <p>{{ __('Mis lugares favoritos son Bahía de las Águilas y Las Terrenas, en Samaná: sus paisajes, su comida, sus playas y sus atardeceres me recuerdan por qué vale la pena mostrarle al mundo nuestra isla.') }}</p>
+                    </blockquote>
+                    <figcaption>— Ana Esther</figcaption>
+                    <div class="cita-lugares">
+                        <a href="{{ route('destinos.show', 'bahia-de-las-aguilas') }}">
+                            <img src="{{ asset('img/destinos/bahia-de-las-aguilas.jpg') }}" alt="Bahía de las Águilas" loading="lazy">
+                            <span>Bahía de las Águilas</span>
+                        </a>
+                        <a href="{{ route('destinos.show', 'samana') }}">
+                            <img src="{{ asset('img/destinos/samana.jpg') }}" alt="{{ __('Las Terrenas, Samaná') }}" loading="lazy">
+                            <span>{{ __('Las Terrenas, Samaná') }}</span>
+                        </a>
+                    </div>
+                </figure>
+
+                <p class="seccion-texto mb-0"><strong>{{ __('Nuestro sueño:') }}</strong> {{ __('que cada visitante encuentre su lugar favorito en República Dominicana y que cada agencia dominicana, grande o pequeña, tenga un espacio para brillar.') }}</p>
             </div>
-            <div class="col-lg-7">
+            <div class="col-lg-6 pt-lg-5">
                 <h3 class="subtitulo-lora mb-4">{{ __('¿Por qué elegirnos?') }}</h3>
                 <div class="row g-3">
                     @foreach ([

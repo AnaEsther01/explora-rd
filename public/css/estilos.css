@@ -1156,6 +1156,17 @@ button.pastilla-filtro { font-family: inherit; }
     .asistente-panel { right: 16px; left: 16px; width: auto; bottom: 130px; max-height: calc(100vh - 150px); }
 }
 
+/* ===== Sobre nosotros: la cita de quien creó Explora RD ===== */
+.cita-fundadora { background: var(--arena-clara); border-left: 5px solid var(--turquesa); border-radius: 0 var(--radio) var(--radio) 0; padding: 1.2rem 1.4rem; margin: 1.4rem 0; }
+.cita-fundadora blockquote { margin: 0; }
+.cita-fundadora blockquote p { font-family: 'Lora', serif; font-style: italic; font-size: 1.08rem; line-height: 1.6; color: var(--azul); margin-bottom: .4rem; }
+.cita-fundadora figcaption { font-weight: 600; color: var(--turquesa-oscuro); margin-bottom: .9rem; }
+.cita-lugares { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.cita-lugares a { position: relative; display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; color: var(--blanco); text-decoration: none; }
+.cita-lugares img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.cita-lugares a:hover img { transform: scale(1.05); }
+.cita-lugares span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .7rem .5rem; font-size: .82rem; font-weight: 600; background: linear-gradient(transparent, rgba(11, 60, 73, .85)); }
+
 /* ===== Páginas legales (términos y privacidad) ===== */
 .texto-legal { line-height: 1.75; }
 .texto-legal h2 { font-family: 'Lora', serif; font-size: 1.25rem; color: var(--azul); margin: 1.8rem 0 .6rem; }
