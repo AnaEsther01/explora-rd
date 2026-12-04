@@ -12,6 +12,10 @@ return [
     'telefono' => env('EXPLORA_TELEFONO', '809-555-0000'),
     'direccion' => env('EXPLORA_DIRECCION', 'Santo Domingo, República Dominicana'),
 
+    // Solo en Vercel (o un hosting detrás de un «proxy»): confiar en el intermediario que
+    // avisa que la visita llegó por https. En InfinityFree y en la computadora queda en false.
+    'confiar_proxies' => (bool) env('EXPLORA_CONFIAR_PROXIES', false),
+
     // Correo de la DUEÑA de Explora RD: su cuenta no se puede borrar, suspender ni dejar de ser
     // administradora, y solo ella la puede editar. Va en .env (no en el código) porque es un dato privado.
     'duena' => env('EXPLORA_CORREO_DUENA'),

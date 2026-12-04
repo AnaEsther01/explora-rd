@@ -28,5 +28,11 @@ class AppServiceProvider extends ServiceProvider
 
         // Fechas en español (ej.: «jueves 20 de diciembre de 2026»)
         Carbon::setLocale(config('app.locale'));
+
+        // En Vercel las visitas llegan por https a través de un intermediario (proxy):
+        // confiar en él para que Laravel sepa que es https y arme los enlaces con candado
+        if (config('explora.confiar_proxies')) {
+            \Illuminate\Http\Middleware\TrustProxies::at('*');
+        }
     }
 }

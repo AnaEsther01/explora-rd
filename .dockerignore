@@ -1,0 +1,21 @@
+# Lo que NO entra en el contenedor de Vercel
+# (secretos, paquetes que se instalan solos dentro y carpetas que no hacen falta)
+.env
+.env.*
+!.env.example
+.git
+vendor
+node_modules
+publicar
+referencias
+documentacion
+docs
+tests
+storage/logs/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/cache/data/*
+storage/app/private/*
+bootstrap/cache/*.php
+database/*.sqlite
+python/__pycache__

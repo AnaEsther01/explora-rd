@@ -1,0 +1,58 @@
+# =====================================================================
+#  EXPLORA RD — Contenedor para Vercel (PRUEBA DE VELOCIDAD)
+#
+#  Vercel encuentra este archivo solo y arma la «cajita» con PHP 8.4 + Laravel.
+#  FrankenPHP es el servidor web (rápido, pensado para PHP moderno).
+#
+#  Para la prueba, la base de datos es SQLite DENTRO de la cajita, con los 12 destinos
+#  (ProduccionSeeder: sin cuentas de prueba, para que nadie entre con «password»).
+#  Más adelante se cambiará por la base de datos de Supabase.
+# =====================================================================
+FROM dunglas/frankenphp:1-php8.4
+
+# Extensiones de PHP que usa Laravel y Composer (zip para descargar paquetes, intl para fechas)
+RUN install-php-extensions intl zip pdo_sqlite opcache
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+COPY . .
+
+# Configuración de la prueba (sin contraseñas: no hay correo, ni IA, ni MySQL)
+RUN printf '%s\n' \
+      'APP_NAME="Explora RD"' \
+      'APP_ENV=production' \
+      'APP_DEBUG=false' \
+      'APP_URL=https://explora-rd.vercel.app' \
+      'APP_LOCALE=es' \
+      'APP_FALLBACK_LOCALE=es' \
+      'APP_KEY=' \
+      'LOG_CHANNEL=stderr' \
+      'LOG_LEVEL=error' \
+      'DB_CONNECTION=sqlite' \
+      'DB_DATABASE=/app/database/vercel.sqlite' \
+      'SESSION_DRIVER=cookie' \
+      'SESSION_ENCRYPT=true' \
+      'SESSION_SECURE_COOKIE=true' \
+      'CACHE_STORE=file' \
+      'QUEUE_CONNECTION=sync' \
+      'MAIL_MAILER=log' \
+      'EXPLORA_CONFIAR_PROXIES=true' \
+      > .env \
+ && mkdir -p storage/logs storage/framework/sessions storage/framework/views storage/framework/cache/data \
+             storage/app/public storage/app/private bootstrap/cache
+
+# Paquetes sin los de pruebas, clave secreta, base de datos con los destinos
+# y todo «precalentado» (config, rutas y vistas) para que responda rápido
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress \
+ && php artisan key:generate --force \
+ && touch database/vercel.sqlite \
+ && php artisan migrate --force --no-interaction \
+ && php artisan db:seed --class=ProduccionSeeder --force --no-interaction \
+ && php artisan config:cache \
+ && php artisan route:cache \
+ && php artisan view:cache
+
+# Vercel manda las visitas al puerto 80
+EXPOSE 80
+CMD ["frankenphp", "php-server", "--root", "/app/public", "--listen", ":80"]
