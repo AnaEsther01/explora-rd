@@ -33,7 +33,8 @@ Usan una base de datos **temporal** en memoria: no tocan `explora_rd`.
 | `FotosEnPublicTest.php` | Hosting sin terminal: con `FOTOS_EN_PUBLIC=true` las fotos van a `public/storage` | 2 |
 | `PlanesTest.php` | Planes de las agencias: precios (mensual y anual), 30 días gratis al registrarse, excursiones ocultas cuando vence el plan (y que no se puedan reservar), enviar el pago con comprobante, aprobar (empieza hoy o se suma al final) y rechazar con motivo, cambiar precios, solo el administrador ve los comprobantes | 12 |
 | `Unit/ExampleTest.php` | Prueba básica de Laravel | 1 |
-| **Total** | | **158 (707 comprobaciones)** — ✅ todas pasan |
+| `LegalTest.php` | Términos y condiciones y Política de privacidad en español, inglés y francés; enlaces en el pie, el registro y el mapa del sitio | 3 |
+| **Total** | | **161 (730 comprobaciones)** — ✅ todas pasan |
 
 ### Pruebas del programa de Python
 
@@ -130,7 +131,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 
 ## 5. Resultados de la revisión técnica (Etapa 8)
 
-- ✅ 158 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
+- ✅ 161 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
 - ✅ `composer audit`: **ninguna vulnerabilidad** conocida en los paquetes.
 - ✅ `php artisan optimize` funciona (la página está lista para el modo rápido de producción).
 - ✅ Todas las páginas revisadas en computadora y celular: nada se sale de la pantalla y la consola no muestra errores.

@@ -103,6 +103,13 @@
             </div>
         </div>
 
+        <p class="small text-muted mt-3 mb-0 aviso-legal-registro">
+            {!! __('Al crear tu cuenta aceptas los :terminos y la :privacidad de Explora RD.', [
+                'terminos' => '<a href="'.route('legal.terminos').'" target="_blank" rel="noopener">'.e(__('Términos y condiciones')).'</a>',
+                'privacidad' => '<a href="'.route('legal.privacidad').'" target="_blank" rel="noopener">'.e(__('Política de privacidad')).'</a>',
+            ]) !!}
+        </p>
+
         <button type="submit" class="btn btn-turquesa w-100 btn-auth" id="botonRegistro">
             {{ $tipo === 'agencia' ? __('Registrar mi agencia') : __('Crear mi cuenta') }}
         </button>

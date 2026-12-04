@@ -80,6 +80,7 @@ Usa estos nombres en español, igual que en la documentación del proyecto.
     - Hecho: textos en `lang/en.json` y `lang/fr.json` (la clave es la frase en español). Toda frase nueva con `__('...')` en páginas públicas debe traducirse: la prueba `IdiomasTest` falla si falta alguna. Los paneles de agencia y administrador quedan en español.
 11. **Agregado después:** reseñas con estrellas, favoritos (corazón), mapa de destinos (`/destinos` y cada destino), página de galería (`/galeria`, con créditos leídos de `public/img/CREDITOS.txt`) y páginas `/asesorias` y `/renta-de-vehiculos` con formulario.
 12. **Planes de las agencias (02/12/2026):** «Mi plan» en el panel de la agencia (precios, cuenta del banco, enviar comprobante, historial) y «Pagos y planes» en el del administrador (aprobar/rechazar, ver comprobante, cambiar precios). Pago por transferencia que confirma el administrador; si el plan vence, `Excursion::publicas()` oculta sus excursiones (la agencia sigue entrando a su panel). Aviso 7 días antes. Pruebas en `PlanesTest`.
+13. **Páginas legales (04/12/2026):** `/terminos-y-condiciones` y `/politica-de-privacidad` (`LegalController`). El texto está escrito en `resources/views/legal/textos/{es,en,fr}/` (no usa `__()`); si cambia algo de la página que afecte a los datos o a las reglas (pagos, cookies, servicios externos), actualizar los 3 idiomas y `LegalController::ACTUALIZADO`. Enlaces en el pie, el registro y el sitemap. Pruebas en `LegalTest`. Es un texto modelo: antes de usarla con clientes reales, que lo revise un abogado.
 
 ## Etapas de trabajo
 1. Preparación del entorno (Laravel, MySQL, herramientas) ✅
@@ -104,5 +105,5 @@ Publicar gratis (preparado): InfinityFree con subdominio gratis. `scripts\prepar
 Pendiente (solo si lo pido): decidir si se borran `resources/views/welcome.blade.php` y `database/database.sqlite` (no se usan).
 
 ## Pruebas
-- `php artisan test` debe pasar completo antes de dar algo por terminado (158 pruebas de Laravel y 8 de Python al 02/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
+- `php artisan test` debe pasar completo antes de dar algo por terminado (161 pruebas de Laravel y 8 de Python al 04/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
 - Al agregar una función, agregar sus pruebas en `tests/Feature/` y actualizar `PLAN_DE_PRUEBAS.md`.

@@ -28,6 +28,7 @@ Proyecto de **Ana Esther Hernández Hernández** — 5to A, Politécnico Cristia
 | Asesorías | `/asesorias` | Cómo funciona, en qué ayudamos y formulario de solicitud |
 | Renta de vehículos | `/renta-de-vehiculos` | Tipos de vehículo, consejos para manejar y formulario de solicitud |
 | Entrar / Registro | `/login`, `/registro` | Inicio de sesión y registro de turista o agencia |
+| Términos y Privacidad | `/terminos-y-condiciones`, `/politica-de-privacidad` | Las reglas de la página y cómo se cuidan los datos personales (en los 3 idiomas) |
 | Mi cuenta (turista) | `/mi-cuenta` | Reservas, favoritos y solicitudes |
 | Panel de la agencia | `/agencia/panel` | Resumen, perfil, excursiones, reservas y **Mi plan** (`/agencia/plan`) |
 | Panel del administrador | `/admin` | Usuarios, destinos, excursiones, reservas, solicitudes, reseñas, **pagos y planes** y **reporte de Python** |
@@ -140,7 +141,7 @@ Costo aproximado con Claude Opus 5.5: entre 1 y 3 centavos de dólar por pregunt
 php artisan test
 ```
 
-Hay **158 pruebas** de Laravel que revisan las páginas, el registro, los roles, el panel de agencias, los planes y pagos de las agencias, las reservas, el panel del administrador, las asesorías y la renta de vehículos, las reseñas, los favoritos, el mapa, la galería, el reporte, el asistente con IA, los idiomas y el recorrido completo del diagrama de flujo. El programa de Python tiene **8 pruebas** más:
+Hay **161 pruebas** de Laravel que revisan las páginas, el registro, los roles, el panel de agencias, los planes y pagos de las agencias, las reservas, el panel del administrador, las asesorías y la renta de vehículos, las reseñas, los favoritos, el mapa, la galería, el reporte, el asistente con IA, los idiomas y el recorrido completo del diagrama de flujo. El programa de Python tiene **8 pruebas** más:
 
 ```bash
 python -m unittest discover -s python -v

@@ -47,6 +47,11 @@
         </div>
 
         <hr class="pie-linea">
+        <p class="pie-copy pie-legal mb-2">
+            <a href="{{ route('legal.terminos') }}">{{ __('Términos y condiciones') }}</a>
+            <span aria-hidden="true">·</span>
+            <a href="{{ route('legal.privacidad') }}">{{ __('Política de privacidad') }}</a>
+        </p>
         <p class="pie-copy mb-0">© {{ date('Y') }} Explora RD · {{ __('Proyecto de') }} Ana Esther Hernández Hernández · Politécnico Cristiano James Davis</p>
         <p class="pie-copy mb-0 mt-1">{{ __('Fotos') }}: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> {{ __('y') }} <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> ({{ __('créditos en') }} img/CREDITOS.txt)</p>
     </div>

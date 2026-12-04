@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\SolicitudAdminController;
 use App\Http\Controllers\AsistenteController;
 use App\Http\Controllers\FavoritoController;
 use App\Http\Controllers\GaleriaController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\ResenaController;
 use App\Http\Controllers\ServicioController;
 use App\Http\Controllers\SolicitudController;
@@ -70,6 +71,10 @@ Route::get('/galeria', GaleriaController::class)->name('galeria');
 // Servicios especiales: asesorías de viaje y renta de vehículos
 Route::get('/asesorias', [ServicioController::class, 'asesorias'])->name('servicios.asesorias');
 Route::get('/renta-de-vehiculos', [ServicioController::class, 'vehiculos'])->name('servicios.vehiculos');
+
+// Páginas legales (en español, inglés y francés)
+Route::get('/terminos-y-condiciones', [LegalController::class, 'terminos'])->name('legal.terminos');
+Route::get('/politica-de-privacidad', [LegalController::class, 'privacidad'])->name('legal.privacidad');
 
 // ---------- Etapa 5: registro e inicio de sesión ----------
 

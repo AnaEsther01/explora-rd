@@ -25,6 +25,8 @@ class SitemapController extends Controller
             ['url' => route('galeria'), 'prioridad' => '0.6'],
             ['url' => route('servicios.asesorias'), 'prioridad' => '0.7'],
             ['url' => route('servicios.vehiculos'), 'prioridad' => '0.7'],
+            ['url' => route('legal.terminos'), 'prioridad' => '0.3'],
+            ['url' => route('legal.privacidad'), 'prioridad' => '0.3'],
         ]);
 
         foreach (Destino::all() as $destino) {

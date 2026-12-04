@@ -1156,6 +1156,17 @@ button.pastilla-filtro { font-family: inherit; }
     .asistente-panel { right: 16px; left: 16px; width: auto; bottom: 130px; max-height: calc(100vh - 150px); }
 }
 
+/* ===== Páginas legales (términos y privacidad) ===== */
+.texto-legal { line-height: 1.75; }
+.texto-legal h2 { font-family: 'Lora', serif; font-size: 1.25rem; color: var(--azul); margin: 1.8rem 0 .6rem; }
+.texto-legal h2:first-of-type { margin-top: 1rem; }
+.texto-legal ul { padding-left: 1.2rem; }
+.texto-legal li { margin-bottom: .4rem; }
+.texto-legal a { color: var(--turquesa-oscuro); }
+.pie-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.pie-legal span { margin: 0 .5rem; }
+.aviso-legal-registro a { color: var(--turquesa-oscuro); font-weight: 600; }
+
 /* ===== Plan de las agencias (suscripción mensual o anual) ===== */
 .estado-plan { border-left: 6px solid var(--turquesa); }
 .estado-plan-aviso { border-left-color: #D9822B; }
