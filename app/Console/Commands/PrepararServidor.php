@@ -24,7 +24,28 @@ class PrepararServidor extends Command
 
     protected $description = 'Prepara la base de datos y el almacenamiento del servidor (Vercel)';
 
+    /** Número del «turno» en PostgreSQL (cualquier número fijo sirve). */
+    private const TURNO = 734210;
+
     public function handle(): int
+    {
+        // Vercel puede arrancar varios contenedores al mismo tiempo: con este «turno» (candado de
+        // PostgreSQL) solo uno prepara la base de datos y los demás esperan a que termine.
+        $conTurno = DB::connection()->getDriverName() === 'pgsql';
+        if ($conTurno) {
+            DB::select('SELECT pg_advisory_lock(?)', [self::TURNO]);
+        }
+
+        try {
+            return $this->preparar();
+        } finally {
+            if ($conTurno) {
+                DB::select('SELECT pg_advisory_unlock(?)', [self::TURNO]);
+            }
+        }
+    }
+
+    private function preparar(): int
     {
         // Se cuentan las migraciones hechas antes y después: si no cambió nada, termina rápido
         $contar = fn () => Schema::hasTable('migrations') ? DB::table('migrations')->count() : 0;
