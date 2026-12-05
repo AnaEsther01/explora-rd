@@ -56,7 +56,7 @@ class Pago extends Model
     /** ¿Tiene un comprobante guardado que exista de verdad? */
     public function tieneComprobante(): bool
     {
-        return $this->comprobante && \Illuminate\Support\Facades\Storage::disk('local')->exists($this->comprobante);
+        return $this->comprobante && \Illuminate\Support\Facades\Storage::disk(config('explora.disco_privado'))->exists($this->comprobante);
     }
 
     /** La agencia que envió el pago. */

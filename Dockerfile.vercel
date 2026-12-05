@@ -1,58 +1,67 @@
 # =====================================================================
-#  EXPLORA RD — Contenedor para Vercel (PRUEBA DE VELOCIDAD)
+#  EXPLORA RD — Contenedor para Vercel
 #
 #  Vercel encuentra este archivo solo y arma la «cajita» con PHP 8.4 + Laravel.
 #  FrankenPHP es el servidor web (rápido, pensado para PHP moderno).
 #
-#  Para la prueba, la base de datos es SQLite DENTRO de la cajita, con los 12 destinos
-#  (ProduccionSeeder: sin cuentas de prueba, para que nadie entre con «password»).
-#  Más adelante se cambiará por la base de datos de Supabase.
+#  - Base de datos: PostgreSQL de Supabase (Vercel pone POSTGRES_URL_NON_POOLING).
+#  - Fotos subidas, comprobantes, tasas y reporte: Supabase Storage
+#    (necesita SUPABASE_S3_KEY y SUPABASE_S3_SECRET en las variables de Vercel).
+#  - Al arrancar, «php artisan explora:preparar» crea las tablas que falten,
+#    carga los 12 destinos si la base está vacía y crea los cajones de Supabase.
+#
+#  Las variables de Vercel (secretas) tienen prioridad sobre el .env de abajo.
 # =====================================================================
 FROM dunglas/frankenphp:1-php8.4
 
-# Extensiones de PHP que usa Laravel y Composer (zip para descargar paquetes, intl para fechas)
-RUN install-php-extensions intl zip pdo_sqlite opcache
+# Extensiones de PHP: PostgreSQL, SQLite, fechas (intl), zip (Composer) y opcache (rapidez)
+RUN install-php-extensions intl zip pdo_pgsql pdo_sqlite opcache
+
+# Python con matplotlib, para el reporte de estadísticas del administrador
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 python3-matplotlib \
+ && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 COPY . .
 
-# Configuración de la prueba (sin contraseñas: no hay correo, ni IA, ni MySQL)
+# Configuración del servidor (sin contraseñas: esas vienen de las variables de Vercel)
 RUN printf '%s\n' \
       'APP_NAME="Explora RD"' \
       'APP_ENV=production' \
       'APP_DEBUG=false' \
-      'APP_URL=https://explora-rd.vercel.app' \
+      'APP_URL=https://explorard.vercel.app' \
       'APP_LOCALE=es' \
       'APP_FALLBACK_LOCALE=es' \
       'APP_KEY=' \
       'LOG_CHANNEL=stderr' \
       'LOG_LEVEL=error' \
-      'DB_CONNECTION=sqlite' \
-      'DB_DATABASE=/app/database/vercel.sqlite' \
+      'DB_CONNECTION=pgsql' \
+      'DB_SSLMODE=require' \
       'SESSION_DRIVER=cookie' \
       'SESSION_ENCRYPT=true' \
       'SESSION_SECURE_COOKIE=true' \
-      'CACHE_STORE=file' \
+      'CACHE_STORE=database' \
       'QUEUE_CONNECTION=sync' \
       'MAIL_MAILER=log' \
       'EXPLORA_CONFIAR_PROXIES=true' \
+      'EXPLORA_DISCO_FOTOS=supabase' \
+      'EXPLORA_DISCO_PRIVADO=supabase_privado' \
+      'EXPLORA_PYTHON=python3' \
       > .env \
  && mkdir -p storage/logs storage/framework/sessions storage/framework/views storage/framework/cache/data \
-             storage/app/public storage/app/private bootstrap/cache
+             storage/app/public storage/app/private storage/app/reportes bootstrap/cache
 
-# Paquetes sin los de pruebas, clave secreta, base de datos con los destinos
-# y todo «precalentado» (config, rutas y vistas) para que responda rápido
+# Paquetes sin los de pruebas, clave secreta de reserva (si en Vercel hay APP_KEY, se usa esa)
+# y rutas y vistas «precalentadas». La configuración NO se precalienta:
+# las contraseñas de Supabase solo existen cuando el contenedor ya está corriendo.
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress \
  && php artisan key:generate --force \
- && touch database/vercel.sqlite \
- && php artisan migrate --force --no-interaction \
- && php artisan db:seed --class=ProduccionSeeder --force --no-interaction \
- && php artisan config:cache \
  && php artisan route:cache \
  && php artisan view:cache
 
 # Vercel manda las visitas al puerto 80
 EXPOSE 80
-CMD ["frankenphp", "php-server", "--root", "/app/public", "--listen", ":80"]
+CMD ["sh", "-c", "php artisan explora:preparar || echo 'explora:preparar falló (revisa la base de datos)'; exec frankenphp php-server --root /app/public --listen :80"]

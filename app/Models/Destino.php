@@ -54,7 +54,7 @@ class Destino extends Model
             'lat' => $this->latitud,
             'lng' => $this->longitud,
             'url' => route('destinos.show', $this),
-            'foto' => $this->foto && file_exists(public_path($this->foto)) ? asset($this->foto) : null,
+            'foto' => $this->foto && \App\Support\Fotos::existe($this->foto) ? asset($this->foto) : null,
         ];
     }
 

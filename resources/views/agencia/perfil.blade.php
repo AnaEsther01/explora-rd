@@ -110,7 +110,7 @@
             <div class="galeria-editor mb-3">
                 @foreach ($agencia->fotos as $i => $foto)
                     <div class="galeria-editor-item">
-                        @if (file_exists(public_path($foto)))
+                        @if (\App\Support\Fotos::existe($foto))
                             <img src="{{ asset($foto) }}" alt="Foto {{ $i + 1 }} de la agencia">
                         @else
                             <div class="galeria-editor-falta"><i class="bi bi-image"></i></div>

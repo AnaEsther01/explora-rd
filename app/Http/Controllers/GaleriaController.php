@@ -17,7 +17,7 @@ class GaleriaController extends Controller
     public function __invoke()
     {
         $fotos = collect();
-        $existe = fn (?string $ruta) => $ruta && file_exists(public_path($ruta));
+        $existe = fn (?string $ruta) => $ruta && \App\Support\Fotos::existe($ruta);
 
         // 1. Destinos
         foreach (Destino::orderBy('nombre')->get() as $destino) {

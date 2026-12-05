@@ -64,7 +64,7 @@ class Monedas
     /** El administrador guarda las tasas nuevas. */
     public static function guardarTasas(array $tasas): void
     {
-        Storage::disk('local')->put(self::ARCHIVO, json_encode(
+        Storage::disk(config('explora.disco_privado'))->put(self::ARCHIVO, json_encode(
             array_map('floatval', $tasas) + ['actualizado' => now()->toDateTimeString()],
             JSON_PRETTY_PRINT
         ));
@@ -86,7 +86,7 @@ class Monedas
     private static function leer(): array
     {
         if (! app()->bound('explora.tasas')) {
-            $disco = Storage::disk('local');
+            $disco = Storage::disk(config('explora.disco_privado'));
             app()->instance('explora.tasas', $disco->exists(self::ARCHIVO)
                 ? (json_decode($disco->get(self::ARCHIVO), true) ?: [])
                 : []);

@@ -29,7 +29,7 @@ class ExcursionAdminController extends Controller
             ->when($destinoId, fn ($q) => $q->where('destino_id', $destinoId))
             ->when($estado === 'visibles', fn ($q) => $q->where('disponible', true))
             ->when($estado === 'ocultas', fn ($q) => $q->where('disponible', false))
-            ->when($buscar !== '', fn ($q) => $q->where('titulo', 'like', "%{$buscar}%"))
+            ->when($buscar !== '', fn ($q) => $q->whereTexto('titulo', $buscar))
             ->orderBy('titulo')
             ->paginate(15)
             ->withQueryString();

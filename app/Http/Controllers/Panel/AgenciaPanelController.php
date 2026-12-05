@@ -41,8 +41,8 @@ class AgenciaPanelController extends Controller
             ->with('usuario', 'excursion')
             // Buscador: por nombre del cliente o título de la excursión
             ->when($buscar !== '', fn ($q) => $q->where(fn ($q) => $q
-                ->whereHas('usuario', fn ($u) => $u->where('nombre', 'like', "%{$buscar}%"))
-                ->orWhereHas('excursion', fn ($e) => $e->where('titulo', 'like', "%{$buscar}%"))))
+                ->whereHas('usuario', fn ($u) => $u->whereTexto('nombre', $buscar))
+                ->orWhereHas('excursion', fn ($e) => $e->whereTexto('titulo', $buscar))))
             ->latest()
             ->take(8)
             ->get();

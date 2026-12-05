@@ -29,8 +29,8 @@ class ReservaAgenciaController extends Controller
             ->with('usuario', 'excursion')
             ->when($estado, fn ($q) => $q->where('estado', $estado))
             ->when($buscar !== '', fn ($q) => $q->where(fn ($q) => $q
-                ->whereHas('usuario', fn ($u) => $u->where('nombre', 'like', "%{$buscar}%")->orWhere('correo', 'like', "%{$buscar}%"))
-                ->orWhereHas('excursion', fn ($e) => $e->where('titulo', 'like', "%{$buscar}%"))))
+                ->whereHas('usuario', fn ($u) => $u->whereTexto('nombre', $buscar)->orWhereTexto('correo', $buscar))
+                ->orWhereHas('excursion', fn ($e) => $e->whereTexto('titulo', $buscar))))
             // Primero las pendientes, luego por fecha más cercana
             ->orderByRaw("estado = 'pendiente' desc")
             ->orderBy('fecha')

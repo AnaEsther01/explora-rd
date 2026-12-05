@@ -54,6 +54,14 @@ Route::get('/moneda/{codigo}', function (string $codigo) {
     return redirect()->back(fallback: route('inicio'));
 })->name('moneda');
 
+// Fotos subidas por las agencias. En la computadora e InfinityFree el servidor las muestra solo
+// (este camino ni se usa). En Vercel están en Supabase: aquí se manda al navegador a su dirección.
+Route::get('/storage/{ruta}', function (string $ruta) {
+    abort_unless(\App\Support\Fotos::enLaNube() && ! str_contains($ruta, '..'), 404);
+
+    return redirect()->away(\App\Support\Fotos::urlEnLaNube($ruta), 301);
+})->where('ruta', '.*')->name('fotos.nube');
+
 // Mapa del sitio para Google y otros buscadores
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 

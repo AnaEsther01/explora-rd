@@ -50,7 +50,7 @@ class PagoAdminController extends Controller
     {
         abort_unless($pago->tieneComprobante(), 404);
 
-        $disco = Storage::disk('local');
+        $disco = Storage::disk(config('explora.disco_privado'));
 
         return response($disco->get($pago->comprobante), 200, [
             'Content-Type' => $disco->mimeType($pago->comprobante) ?: 'application/octet-stream',

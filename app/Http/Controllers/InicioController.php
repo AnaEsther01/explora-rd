@@ -18,7 +18,7 @@ class InicioController extends Controller
 
         // Fotos para la galería: destinos que ya tienen foto guardada en public/img
         $galeria = Destino::whereNotNull('foto')->orderBy('id')->get()
-            ->filter(fn ($d) => file_exists(public_path($d->foto)))
+            ->filter(fn ($d) => \App\Support\Fotos::existe($d->foto))
             ->skip(6)->take(6)->values();
 
         // Excursiones destacadas (solo las disponibles)

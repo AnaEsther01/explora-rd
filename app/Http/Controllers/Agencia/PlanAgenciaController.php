@@ -49,7 +49,7 @@ class PlanAgenciaController extends Controller
         $plan = Plan::findOrFail($datos['plan_id']);
 
         // El comprobante se guarda en una carpeta PRIVADA: solo el administrador lo puede ver
-        $ruta = $request->file('comprobante')->store('comprobantes', 'local');
+        $ruta = $request->file('comprobante')->store('comprobantes', config('explora.disco_privado'));
 
         Pago::create([
             'agencia_id' => $agencia->id,

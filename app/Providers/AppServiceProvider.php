@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\ServiceProvider;
@@ -34,5 +35,24 @@ class AppServiceProvider extends ServiceProvider
         if (config('explora.confiar_proxies')) {
             \Illuminate\Http\Middleware\TrustProxies::at('*');
         }
+
+        // Búsqueda de texto que funciona igual en MySQL, SQLite y PostgreSQL:
+        // ->whereTexto('titulo', 'samana') encuentra «Samaná» (sin importar mayúsculas ni acentos).
+        // En MySQL «like» ya ignora mayúsculas y acentos; en PostgreSQL se quitan con lower() y translate().
+        QueryBuilder::macro('whereTexto', function (string $columna, string $texto, string $boolean = 'and') {
+            /** @var QueryBuilder $this */
+            if ($this->getConnection()->getDriverName() === 'pgsql') {
+                $quitarAcentos = fn (string $sql) => "translate(lower({$sql}), 'áéíóúüñ', 'aeiouun')";
+                $columnaSql = $quitarAcentos($this->getGrammar()->wrap($columna).'::text');
+
+                return $this->whereRaw("{$columnaSql} like {$quitarAcentos('?')}", ['%'.$texto.'%'], $boolean);
+            }
+
+            return $this->where($columna, 'like', '%'.$texto.'%', $boolean);
+        });
+        QueryBuilder::macro('orWhereTexto', function (string $columna, string $texto) {
+            /** @var QueryBuilder $this */
+            return $this->whereTexto($columna, $texto, 'or');
+        });
     }
 }

@@ -44,10 +44,10 @@ class ExcursionController extends Controller
             // Texto: busca en el destino, la provincia, el título o la ubicación
             ->when($texto !== '', function ($q) use ($texto) {
                 $q->where(function ($q) use ($texto) {
-                    $q->where('titulo', 'like', "%{$texto}%")
-                        ->orWhere('ubicacion', 'like', "%{$texto}%")
-                        ->orWhereHas('destino', fn ($d) => $d->where('nombre', 'like', "%{$texto}%")
-                            ->orWhere('provincia', 'like', "%{$texto}%"));
+                    $q->whereTexto('titulo', $texto)
+                        ->orWhereTexto('ubicacion', $texto)
+                        ->orWhereHas('destino', fn ($d) => $d->whereTexto('nombre', $texto)
+                            ->orWhereTexto('provincia', $texto));
                 });
             })
             ->when($categoria, fn ($q) => $q->where('categoria', $categoria))

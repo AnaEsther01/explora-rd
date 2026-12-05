@@ -19,7 +19,7 @@ class DestinoAdminController extends Controller
 
         $destinos = Destino::withCount('excursiones')
             ->when($buscar !== '', fn ($q) => $q->where(fn ($q) => $q
-                ->where('nombre', 'like', "%{$buscar}%")->orWhere('provincia', 'like', "%{$buscar}%")))
+                ->whereTexto('nombre', $buscar)->orWhereTexto('provincia', $buscar)))
             ->orderBy('nombre')
             ->get();
 

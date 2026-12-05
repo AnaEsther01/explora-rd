@@ -30,9 +30,9 @@ class UsuarioAdminController extends Controller
             ->when($estado === 'activos', fn ($q) => $q->where('activo', true))
             ->when($estado === 'suspendidos', fn ($q) => $q->where('activo', false))
             ->when($buscar !== '', fn ($q) => $q->where(fn ($q) => $q
-                ->where('nombre', 'like', "%{$buscar}%")
-                ->orWhere('correo', 'like', "%{$buscar}%")
-                ->orWhere('nombre_comercial', 'like', "%{$buscar}%")))
+                ->whereTexto('nombre', $buscar)
+                ->orWhereTexto('correo', $buscar)
+                ->orWhereTexto('nombre_comercial', $buscar)))
             ->orderBy('rol')
             ->orderBy('nombre')
             ->paginate(15)

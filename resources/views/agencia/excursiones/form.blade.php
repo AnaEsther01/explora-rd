@@ -150,7 +150,7 @@
             <div class="caja-panel mb-4">
                 <h3 class="caja-lateral-titulo">Foto principal</h3>
                 <div class="foto-editor mb-3">
-                    @if ($excursion->foto && file_exists(public_path($excursion->foto)))
+                    @if ($excursion->foto && \App\Support\Fotos::existe($excursion->foto))
                         <img src="{{ asset($excursion->foto) }}" alt="Foto actual" id="vistaFoto">
                     @else
                         <img src="" alt="Vista previa" id="vistaFoto" class="d-none">

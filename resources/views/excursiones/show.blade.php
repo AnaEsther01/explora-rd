@@ -9,7 +9,7 @@
     $categoria = \App\Models\Excursion::CATEGORIAS[$excursion->categoria] ?? null;
     // Fotos: la de la excursión y la del destino (las que existan)
     $fotos = collect([$excursion->foto, $excursion->destino->foto])
-        ->filter(fn ($f) => $f && file_exists(public_path($f)))->unique()->values();
+        ->filter(fn ($f) => $f && \App\Support\Fotos::existe($f))->unique()->values();
     $iniciales = collect(explode(' ', $nombreAgencia))->take(2)->map(fn ($p) => mb_substr($p, 0, 1))->implode('');
 @endphp
 

@@ -127,13 +127,13 @@ class Usuario extends Authenticatable
     /** ¿Tiene un logo guardado que exista de verdad? */
     public function tieneLogo(): bool
     {
-        return $this->logo && file_exists(public_path($this->logo));
+        return $this->logo && \App\Support\Fotos::existe($this->logo);
     }
 
     /** Fotos de la agencia que existen de verdad en el disco. */
     public function fotosExistentes(): array
     {
-        return array_values(array_filter($this->fotos ?? [], fn ($f) => file_exists(public_path($f))));
+        return array_values(array_filter($this->fotos ?? [], fn ($f) => \App\Support\Fotos::existe($f)));
     }
 
     /**

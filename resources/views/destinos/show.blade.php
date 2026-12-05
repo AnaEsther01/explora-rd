@@ -8,7 +8,7 @@
     // Fotos de la galería del destino: la del destino + las de sus excursiones que ya tengan foto
     $fotos = collect([$destino->foto])
         ->merge($excursiones->pluck('foto'))
-        ->filter(fn ($f) => $f && file_exists(public_path($f)))
+        ->filter(fn ($f) => $f && \App\Support\Fotos::existe($f))
         ->unique()->values();
 @endphp
 
@@ -63,7 +63,7 @@
                         <li><i class="bi {{ $tipoInfo['icono'] }}"></i> <span>{{ __('Tipo') }}</span> <strong>{{ __($tipoInfo['nombre']) }}</strong></li>
                         <li><i class="bi bi-compass"></i> <span>{{ __('Experiencias') }}</span> <strong>{{ $excursiones->count() }}</strong></li>
                         @if ($excursiones->isNotEmpty())
-                            <li><i class="bi bi-tag"></i> <span>{{ __('Desde') }}</span> <strong>{{ $excursiones->first()->precioFormateado() }}</strong></li>
+                            <li><i class="bi bi-tag"></i> <span>{{ __('Desde') }}</span> <strong>{{ $excursiones->first()->precioVisible() }}</strong></li>
                         @endif
                     </ul>
                     <a href="{{ route('excursiones.index', ['destino' => $destino->nombre]) }}" class="btn btn-turquesa w-100 mb-2">

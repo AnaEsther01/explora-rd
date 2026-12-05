@@ -26,7 +26,7 @@ class ExcursionAgenciaController extends Controller
             ->with('destino')
             ->withCount('reservas')
             ->when($verPaquetes, fn ($q) => $q->whereIn('tipo', ['circuito', 'paquete']), fn ($q) => $q->where('tipo', 'excursion'))
-            ->when($buscar !== '', fn ($q) => $q->where('titulo', 'like', "%{$buscar}%"))
+            ->when($buscar !== '', fn ($q) => $q->whereTexto('titulo', $buscar))
             ->orderByDesc('disponible')
             ->orderBy('titulo')
             ->get();

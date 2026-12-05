@@ -105,7 +105,7 @@
             <div class="caja-panel mb-4">
                 <h3 class="caja-lateral-titulo">Foto</h3>
                 <div class="foto-editor mb-3">
-                    @if ($destino->foto && file_exists(public_path($destino->foto)))
+                    @if ($destino->foto && \App\Support\Fotos::existe($destino->foto))
                         <img src="{{ asset($destino->foto) }}" alt="Foto actual" id="vistaFoto">
                     @else
                         <img src="" alt="Vista previa" id="vistaFoto" class="d-none">

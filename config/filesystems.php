@@ -51,6 +51,38 @@ return [
             'report' => false,
         ],
 
+        // ---------- Supabase Storage (solo en Vercel) ----------
+        // Usa el «idioma S3». Las llaves se crean en Supabase → Storage → S3 Connection
+        // y se guardan en Vercel como SUPABASE_S3_KEY y SUPABASE_S3_SECRET.
+        // Cajón PÚBLICO: logos y fotos que todo el mundo ve.
+        'supabase' => [
+            'driver' => 's3',
+            'key' => env('SUPABASE_S3_KEY'),
+            'secret' => env('SUPABASE_S3_SECRET'),
+            'region' => env('SUPABASE_S3_REGION', 'us-east-1'),
+            'bucket' => env('SUPABASE_BUCKET_PUBLICO', 'explorard-publico'),
+            'endpoint' => rtrim((string) env('SUPABASE_URL'), '/').'/storage/v1/s3',
+            'url' => rtrim((string) env('SUPABASE_URL'), '/').'/storage/v1/object/public/'.env('SUPABASE_BUCKET_PUBLICO', 'explorard-publico'),
+            'use_path_style_endpoint' => true,
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => true,
+        ],
+
+        // Cajón PRIVADO: comprobantes de pago, tasas de cambio y el reporte (solo el administrador)
+        'supabase_privado' => [
+            'driver' => 's3',
+            'key' => env('SUPABASE_S3_KEY'),
+            'secret' => env('SUPABASE_S3_SECRET'),
+            'region' => env('SUPABASE_S3_REGION', 'us-east-1'),
+            'bucket' => env('SUPABASE_BUCKET_PRIVADO', 'explorard-privado'),
+            'endpoint' => rtrim((string) env('SUPABASE_URL'), '/').'/storage/v1/s3',
+            'use_path_style_endpoint' => true,
+            'visibility' => 'private',
+            'throw' => false,
+            'report' => true,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

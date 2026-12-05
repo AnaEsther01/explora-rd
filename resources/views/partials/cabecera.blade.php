@@ -9,7 +9,7 @@
       $alta      (opcional) true para una cabecera más alta (páginas de detalle)
 --}}
 @php
-    $rutaFoto = (! empty($foto) && file_exists(public_path($foto))) ? $foto
+    $rutaFoto = (! empty($foto) && \App\Support\Fotos::existe($foto)) ? $foto
         : (file_exists(public_path('img/portada.jpg')) ? 'img/portada.jpg' : 'img/portada-ilustracion.svg');
 @endphp
 

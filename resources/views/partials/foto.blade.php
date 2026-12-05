@@ -6,7 +6,7 @@
 @php
     $tipo = $tipo ?? 'playa';
     $marcadores = ['playa' => 'playa.svg', 'montaña' => 'montana.svg', 'ciudad' => 'ciudad.svg'];
-    $existe = ! empty($ruta) && file_exists(public_path($ruta));
+    $existe = ! empty($ruta) && \App\Support\Fotos::existe($ruta);
 @endphp
 
 @if ($existe)

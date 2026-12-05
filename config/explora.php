@@ -12,6 +12,13 @@ return [
     'telefono' => env('EXPLORA_TELEFONO', '809-555-0000'),
     'direccion' => env('EXPLORA_DIRECCION', 'Santo Domingo, República Dominicana'),
 
+    // Dónde se guardan los archivos que suben las personas.
+    // En la computadora y en InfinityFree: «public» y «local» (carpetas del servidor).
+    // En Vercel: «supabase» y «supabase_privado» (Supabase Storage), porque ahí los archivos
+    // guardados dentro del contenedor se borran solos.
+    'disco_fotos' => env('EXPLORA_DISCO_FOTOS', 'public'),       // logos y fotos (públicos)
+    'disco_privado' => env('EXPLORA_DISCO_PRIVADO', 'local'),    // comprobantes, tasas y reporte (privados)
+
     // Solo en Vercel (o un hosting detrás de un «proxy»): confiar en el intermediario que
     // avisa que la visita llegó por https. En InfinityFree y en la computadora queda en false.
     'confiar_proxies' => (bool) env('EXPLORA_CONFIAR_PROXIES', false),
