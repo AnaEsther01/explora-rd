@@ -30,6 +30,15 @@ class InicioController extends Controller
             ->take(6)
             ->get();
 
+        // Ofertas especiales: las de mayor descuento primero
+        $ofertas = Excursion::with(['agencia', 'destino'])
+            ->publicas()
+            ->enOferta()
+            ->conValoracion()
+            ->orderByDesc('descuento')
+            ->take(3)
+            ->get();
+
         // Circuitos y paquetes
         $circuitos = Excursion::with(['agencia', 'destino'])
             ->publicas()
@@ -41,6 +50,6 @@ class InicioController extends Controller
         // Lista de todos los destinos para el buscador
         $listaDestinos = Destino::orderBy('nombre')->pluck('nombre');
 
-        return view('inicio', compact('destinos', 'excursiones', 'circuitos', 'listaDestinos', 'galeria'));
+        return view('inicio', compact('destinos', 'excursiones', 'ofertas', 'circuitos', 'listaDestinos', 'galeria'));
     }
 }

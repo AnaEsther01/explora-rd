@@ -118,6 +118,30 @@
                         <small class="text-muted">Máximo de personas por fecha. Vacío = sin límite.</small>
                     </div>
                 </div>
+
+                {{-- Oferta: descuento en % y hasta qué día vale --}}
+                <div class="caja-oferta-agencia mt-3">
+                    <p class="fw-semibold mb-2"><i class="bi bi-tag-fill"></i> Oferta especial <span class="text-muted fw-normal">(opcional)</span></p>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="descuento" class="form-label">Descuento (%)</label>
+                            <input type="number" id="descuento" name="descuento" min="1" max="90" step="1"
+                                   value="{{ old('descuento', $excursion->descuento) }}"
+                                   class="form-control @error('descuento') is-invalid @enderror" placeholder="Ej.: 15">
+                            @error('descuento') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-4">
+                            <label for="oferta_hasta" class="form-label">Válida hasta</label>
+                            <input type="date" id="oferta_hasta" name="oferta_hasta" min="{{ now()->format('Y-m-d') }}"
+                                   value="{{ old('oferta_hasta', $excursion->oferta_hasta?->format('Y-m-d')) }}"
+                                   class="form-control @error('oferta_hasta') is-invalid @enderror">
+                            @error('oferta_hasta') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <small class="text-muted">Sale con la etiqueta «-15 %» en la página y en «Ofertas especiales» de la portada. Vacía la fecha si no tiene fin; borra el descuento para quitar la oferta.</small>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 

@@ -62,6 +62,7 @@ class ContextoTuristico
             $lineas[] = "- {$e->titulo} · ".(Excursion::TIPOS[$e->tipo] ?? $e->tipo)
                 .($e->categoria ? ' · '.(Excursion::CATEGORIAS[$e->categoria]['nombre'] ?? $e->categoria) : '')
                 ." · destino: {$e->destino->nombre} · {$e->precioFormateado()} por persona"
+                .($e->enOferta() ? " · OFERTA -{$e->descuento}%: RD$ ".number_format($e->precioFinal(), 0, '.', ',').' por persona' : '')
                 .($e->duracion ? " · duración: {$e->duracion}" : '')
                 ." · agencia: {$e->agencia->nombreVisible()} (WhatsApp https://wa.me/{$e->whatsappAgencia()})"
                 .$estrellas.' · '.route('excursiones.show', $e);

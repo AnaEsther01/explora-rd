@@ -511,5 +511,13 @@
     "Pesos dominicanos": "Dominican pesos",
     "Dólares": "US dollars",
     "Euros": "Euros",
-    "Precio aproximado. La agencia cobra en pesos dominicanos: :precio por persona.": "Approximate price. The agency charges in Dominican pesos: :precio per person."
+    "Precio aproximado. La agencia cobra en pesos dominicanos: :precio por persona.": "Approximate price. The agency charges in Dominican pesos: :precio per person.",
+    "Oferta especial": "Special offer",
+    "Antes": "Before",
+    "Oferta válida hasta el :fecha.": "Offer valid until :fecha.",
+    "Ofertas especiales": "Special offers",
+    "Descuentos por tiempo limitado": "Limited-time discounts",
+    "Aprovecha estas experiencias con precio rebajado por las agencias.": "Enjoy these experiences at prices reduced by the agencies.",
+    "Ver todas las ofertas": "See all offers",
+    "Solo ofertas": "Offers only"
 }

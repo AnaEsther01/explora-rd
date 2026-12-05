@@ -1156,6 +1156,21 @@ button.pastilla-filtro { font-family: inherit; }
     .asistente-panel { right: 16px; left: 16px; width: auto; bottom: 130px; max-height: calc(100vh - 150px); }
 }
 
+/* ===== Ofertas y descuentos ===== */
+/* Etiqueta «-15%» abajo a la izquierda de la foto (arriba están «Sale desde» y el destino; a la derecha, el corazón) */
+.etiqueta-oferta {
+    position: absolute; left: 12px; bottom: 12px; z-index: 2;
+    background: #D93636; color: var(--blanco); font-weight: 700; font-size: .85rem;
+    padding: .3rem .7rem; border-radius: 30px; box-shadow: 0 2px 8px rgba(176, 48, 48, .35);
+}
+.etiqueta-oferta-ficha { position: static; display: inline-block; margin-bottom: .4rem; font-size: .78rem; }
+.precio del { color: #B03030; opacity: .85; }
+.caja-reserva-precio del { color: #FFC2C2; }   /* la caja de la ficha es azul oscuro: rosado claro para que se lea */
+.seccion-ofertas { background: linear-gradient(180deg, #FFF5F2 0%, var(--blanco) 100%); }
+.seccion-ofertas .seccion-etiqueta { color: #C0392B; }
+.caja-oferta-agencia { border: 1.5px dashed #E8A6A6; background: #FFF8F7; border-radius: 14px; padding: 1rem 1.1rem; }
+.caja-oferta-agencia .bi-tag-fill { color: #D93636; }
+
 /* ===== Etiqueta de la cuenta de la dueña (protegida) ===== */
 .etiqueta-duena { display: inline-block; margin-left: .35rem; padding: .1rem .5rem; border-radius: 999px; background: var(--arena); color: var(--azul); font-size: .72rem; font-weight: 600; vertical-align: middle; }
 

@@ -12,6 +12,9 @@
         @include('partials.foto', ['ruta' => $excursion->foto, 'tipo' => $excursion->destino->tipo, 'alt' => $excursion->titulo])
         <span class="etiqueta-salida"><i class="bi bi-bus-front"></i> {{ __('Sale desde :lugar', ['lugar' => $salida]) }}</span>
         <span class="etiqueta-lugar">{{ $excursion->destino->nombre }}</span>
+        @if ($excursion->enOferta())
+            <span class="etiqueta-oferta" title="{{ __('Oferta especial') }}">-{{ $excursion->descuento }}%</span>
+        @endif
         <div class="tarjeta-favorito">@include('partials.boton-favorito', ['excursion' => $excursion])</div>
     </div>
 
@@ -37,8 +40,12 @@
 
         <div class="tarjeta-pie">
             <div class="precio">
-                <small>{{ __('Desde') }}</small>
-                <strong>{{ $excursion->precioFormateado() }}</strong>
+                @if ($excursion->enOferta())
+                    <small><del>{{ $excursion->precioAntesVisible() }}</del></small>
+                @else
+                    <small>{{ __('Desde') }}</small>
+                @endif
+                <strong>{{ $excursion->precioVisible() }}</strong>
                 <small>{{ __('por persona') }}</small>
             </div>
             <a href="{{ $excursion->enlaceWhatsapp() }}" class="btn btn-whatsapp encima-enlace"

@@ -119,6 +119,7 @@ class ExcursionSeeder extends Seeder
                 'destino_id' => $destino('Samaná'),
                 'tipo' => 'paquete',
                 'titulo' => 'Experiencia de playa en Samaná',
+                'descuento' => 15, // oferta especial de prueba (sin fecha de fin)
                 'descripcion' => 'Paquete de 3 días y 2 noches: playa Rincón, salto El Limón y cayo Levantado. Incluye hotel, desayunos y transporte.',
                 'precio' => 18500,
                 'duracion' => '3 días / 2 noches',

@@ -30,6 +30,7 @@ class ExcursionController extends Controller
             'orden' => ['nullable', 'string', 'max:20'],
             'fecha' => ['nullable', 'date'],
             'personas' => ['nullable', 'integer', 'min:1', 'max:50'],
+            'ofertas' => ['nullable', 'boolean'],
         ]);
 
         $texto = trim($filtros['destino'] ?? '');
@@ -52,7 +53,9 @@ class ExcursionController extends Controller
             ->when($categoria, fn ($q) => $q->where('categoria', $categoria))
             ->when($tipo === 'circuitos', fn ($q) => $q->whereIn('tipo', ['circuito', 'paquete']))
             ->when(array_key_exists($tipo ?? '', Excursion::TIPOS), fn ($q) => $q->where('tipo', $tipo))
-            ->when(! empty($filtros['precio']), fn ($q) => $q->where('precio', '<=', $filtros['precio']));
+            ->when(! empty($filtros['precio']), fn ($q) => $q->where('precio', '<=', $filtros['precio']))
+            // ?ofertas=1 → solo las que tienen una oferta vigente
+            ->when(! empty($filtros['ofertas']), fn ($q) => $q->enOferta());
 
         match ($orden) {
             'precio_menor' => $consulta->orderBy('precio'),

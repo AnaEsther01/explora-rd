@@ -34,10 +34,10 @@
 <text class="etq" x="960" y="650" paint-order="stroke" stroke="#fff" stroke-width="6">está en</text>
 <text class="card" x="1080" y="520" paint-order="stroke" stroke="#fff" stroke-width="5">1</text>
 <text class="card" x="880" y="820" paint-order="stroke" stroke="#fff" stroke-width="5">N</text>
-<path class="linea" d="M 1250 640 V 584"/>
-<text class="etq" x="1262" y="618" paint-order="stroke" stroke="#fff" stroke-width="6">tiene</text>
-<text class="card" x="1228" y="634" paint-order="stroke" stroke="#fff" stroke-width="5">1</text>
-<text class="card" x="1228" y="610" paint-order="stroke" stroke="#fff" stroke-width="5">N</text>
+<path class="linea" d="M 1250 720 V 654"/>
+<text class="etq" x="1262" y="694" paint-order="stroke" stroke="#fff" stroke-width="6">tiene</text>
+<text class="card" x="1228" y="714" paint-order="stroke" stroke="#fff" stroke-width="5">1</text>
+<text class="card" x="1228" y="676" paint-order="stroke" stroke="#fff" stroke-width="5">N</text>
 <g>
 <rect x="40" y="200" width="300" height="386" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
 <rect x="40" y="200" width="300" height="46" fill="#0E8A92" stroke="#0B3C49" stroke-width="2"/>
@@ -88,7 +88,7 @@
 <text class="campo" x="54" y="981">respuesta</text>
 </g>
 <g>
-<rect x="570" y="70" width="300" height="250" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
+<rect x="570" y="70" width="300" height="284" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
 <rect x="570" y="70" width="300" height="46" fill="#0E8A92" stroke="#0B3C49" stroke-width="2"/>
 <text class="titulo" x="720" y="100" text-anchor="middle">reservas</text>
 <text class="campo" x="584" y="139">🔑 id (PK)</text>
@@ -101,7 +101,10 @@
 <line x1="570" y1="252" x2="870" y2="252" stroke="#0B3C49" stroke-width="1.2"/>
 <text class="campo" x="584" y="275">cantidad_personas</text>
 <line x1="570" y1="286" x2="870" y2="286" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="584" y="309">estado</text>
+<text class="campo" x="584" y="309">precio_persona</text>
+<text x="856" y="309" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
+<line x1="570" y1="320" x2="870" y2="320" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="584" y="343">estado</text>
 </g>
 <g>
 <rect x="570" y="380" width="300" height="250" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
@@ -136,7 +139,7 @@
 <text class="campo" x="584" y="871">created_at</text>
 </g>
 <g>
-<rect x="1100" y="200" width="300" height="386" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
+<rect x="1100" y="200" width="300" height="454" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
 <rect x="1100" y="200" width="300" height="46" fill="#0E8A92" stroke="#0B3C49" stroke-width="2"/>
 <text class="titulo" x="1250" y="230" text-anchor="middle">excursiones</text>
 <text class="campo" x="1114" y="269">🔑 id (PK)</text>
@@ -153,32 +156,38 @@
 <line x1="1100" y1="450" x2="1400" y2="450" stroke="#0B3C49" stroke-width="1.2"/>
 <text class="campo" x="1114" y="473">precio</text>
 <line x1="1100" y1="484" x2="1400" y2="484" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="507">duracion</text>
+<text class="campo" x="1114" y="507">descuento</text>
+<text x="1386" y="507" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
 <line x1="1100" y1="518" x2="1400" y2="518" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="541">cupo_diario</text>
+<text class="campo" x="1114" y="541">oferta_hasta</text>
 <text x="1386" y="541" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
 <line x1="1100" y1="552" x2="1400" y2="552" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="575">disponible</text>
+<text class="campo" x="1114" y="575">duracion</text>
+<line x1="1100" y1="586" x2="1400" y2="586" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="609">cupo_diario</text>
+<text x="1386" y="609" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
+<line x1="1100" y1="620" x2="1400" y2="620" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="643">disponible</text>
 </g>
 <g>
-<rect x="1100" y="640" width="300" height="284" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
-<rect x="1100" y="640" width="300" height="46" fill="#0E8A92" stroke="#0B3C49" stroke-width="2"/>
-<text class="titulo" x="1250" y="670" text-anchor="middle">destinos</text>
-<text class="campo" x="1114" y="709">🔑 id (PK)</text>
-<line x1="1100" y1="720" x2="1400" y2="720" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="743">nombre</text>
-<line x1="1100" y1="754" x2="1400" y2="754" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="777">provincia</text>
-<line x1="1100" y1="788" x2="1400" y2="788" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="811">tipo</text>
-<line x1="1100" y1="822" x2="1400" y2="822" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="845">latitud</text>
-<text x="1386" y="845" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
-<line x1="1100" y1="856" x2="1400" y2="856" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="879">longitud</text>
-<text x="1386" y="879" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
-<line x1="1100" y1="890" x2="1400" y2="890" stroke="#0B3C49" stroke-width="1.2"/>
-<text class="campo" x="1114" y="913">foto</text>
+<rect x="1100" y="720" width="300" height="284" fill="#fff" stroke="#0B3C49" stroke-width="2"/>
+<rect x="1100" y="720" width="300" height="46" fill="#0E8A92" stroke="#0B3C49" stroke-width="2"/>
+<text class="titulo" x="1250" y="750" text-anchor="middle">destinos</text>
+<text class="campo" x="1114" y="789">🔑 id (PK)</text>
+<line x1="1100" y1="800" x2="1400" y2="800" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="823">nombre</text>
+<line x1="1100" y1="834" x2="1400" y2="834" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="857">provincia</text>
+<line x1="1100" y1="868" x2="1400" y2="868" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="891">tipo</text>
+<line x1="1100" y1="902" x2="1400" y2="902" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="925">latitud</text>
+<text x="1386" y="925" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
+<line x1="1100" y1="936" x2="1400" y2="936" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="959">longitud</text>
+<text x="1386" y="959" text-anchor="end" font-size="12" font-weight="700" fill="#D9822B">nuevo</text>
+<line x1="1100" y1="970" x2="1400" y2="970" stroke="#0B3C49" stroke-width="1.2"/>
+<text class="campo" x="1114" y="993">foto</text>
 </g>
 </g>
 <path class="linea" d="M 420 300 L 340 297"/>

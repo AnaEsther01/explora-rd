@@ -105,6 +105,11 @@
                         </div>
                     </div>
 
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="filtroOfertas" name="ofertas" value="1" @checked(! empty($filtros['ofertas']))>
+                        <label class="form-check-label" for="filtroOfertas"><i class="bi bi-tag-fill text-danger"></i> {{ __('Solo ofertas') }}</label>
+                    </div>
+
                     <button type="submit" class="btn btn-turquesa w-100"><i class="bi bi-search"></i> {{ __('Aplicar filtros') }}</button>
                     @if ($hayFiltros)
                         <a href="{{ route('excursiones.index') }}" class="btn btn-link w-100 mt-1 enlace-limpiar">{{ __('Quitar filtros') }}</a>
@@ -119,6 +124,7 @@
                         {!! trans_choice('<strong>:count</strong> experiencia encontrada|<strong>:count</strong> experiencias encontradas', $excursiones->total()) !!}
                         @if (! empty($filtros['destino'])) · <strong>«{{ $filtros['destino'] }}»</strong> @endif
                         @if ($categoriaActual) · {{ __(\App\Models\Excursion::CATEGORIAS[$categoriaActual]['nombre']) }} @endif
+                        @if (! empty($filtros['ofertas'])) · <span class="text-danger"><i class="bi bi-tag-fill"></i> {{ __('Solo ofertas') }}</span> @endif
                     </p>
                     <form action="{{ route('excursiones.index') }}" method="GET" class="d-flex align-items-center gap-2">
                         @foreach (request()->except(['orden', 'page']) as $nombre => $valor)

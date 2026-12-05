@@ -119,6 +119,31 @@
 </section>
 
 {{-- =========================================================
+     2b. OFERTAS ESPECIALES (solo si alguna agencia tiene una oferta vigente)
+     ========================================================= --}}
+@if ($ofertas->isNotEmpty())
+    <section id="ofertas" class="seccion seccion-ofertas">
+        <div class="container">
+            <div class="seccion-encabezado">
+                <div>
+                    <span class="seccion-etiqueta"><i class="bi bi-tag-fill"></i> {{ __('Ofertas especiales') }}</span>
+                    <h2 class="seccion-titulo">{{ __('Descuentos por tiempo limitado') }}</h2>
+                    <p class="seccion-texto">{{ __('Aprovecha estas experiencias con precio rebajado por las agencias.') }}</p>
+                </div>
+                <a href="{{ route('excursiones.index', ['ofertas' => 1]) }}" class="enlace-ver-todo">{{ __('Ver todas las ofertas') }} <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row g-4">
+                @foreach ($ofertas as $excursion)
+                    <div class="col-12 col-md-6 col-lg-4">
+                        @include('partials.tarjeta-excursion', ['excursion' => $excursion])
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+@endif
+
+{{-- =========================================================
      3. DESTINOS DESTACADOS
      ========================================================= --}}
 <section id="destinos" class="seccion">

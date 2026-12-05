@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
  */
 #[Fillable([
     'agencia_id', 'destino_id', 'tipo', 'categoria', 'titulo', 'slug', 'descripcion',
-    'precio', 'duracion', 'ubicacion', 'cupo_diario', 'foto', 'disponible',
+    'precio', 'descuento', 'oferta_hasta', 'duracion', 'ubicacion', 'cupo_diario', 'foto', 'disponible',
 ])]
 class Excursion extends Model
 {
@@ -46,7 +46,32 @@ class Excursion extends Model
             'precio' => 'decimal:2',
             'disponible' => 'boolean',
             'cupo_diario' => 'integer', // null = sin límite de personas por día
+            'descuento' => 'integer',   // % de descuento (null = sin oferta)
+            'oferta_hasta' => 'date',   // último día de la oferta (null = sin fecha de fin)
         ];
+    }
+
+    // ---------- Ofertas ----------
+
+    /** ¿Tiene una oferta vigente hoy? (si pasó la fecha, la oferta se quita sola) */
+    public function enOferta(): bool
+    {
+        return $this->descuento > 0 && ($this->oferta_hasta === null || $this->oferta_hasta->gte(today()));
+    }
+
+    /** Precio con el descuento aplicado (en pesos). Sin oferta, el precio normal. */
+    public function precioFinal(): float
+    {
+        $precio = (float) $this->precio;
+
+        return $this->enOferta() ? round($precio * (100 - $this->descuento) / 100, 2) : $precio;
+    }
+
+    /** Solo las excursiones con una oferta vigente. Uso: Excursion::publicas()->enOferta()->get() */
+    public function scopeEnOferta($consulta)
+    {
+        return $consulta->where('descuento', '>', 0)
+            ->where(fn ($q) => $q->whereNull('oferta_hasta')->orWhereDate('oferta_hasta', '>=', today()));
     }
 
     /**
@@ -204,6 +229,12 @@ class Excursion extends Model
 
     /** Precio en la moneda que eligió el turista (RD$, US$ o €). Ej.: «US$ 94». */
     public function precioVisible(): string
+    {
+        return \App\Support\Monedas::formatear($this->precioFinal());
+    }
+
+    /** Precio de antes (sin descuento), para mostrarlo tachado cuando hay oferta. */
+    public function precioAntesVisible(): string
     {
         return \App\Support\Monedas::formatear((float) $this->precio);
     }

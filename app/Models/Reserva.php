@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *   confirmada → la agencia tiene disponibilidad y la aceptó
  *   cancelada  → la agencia la rechazó o el turista la canceló
  */
-#[Fillable(['usuario_id', 'excursion_id', 'fecha', 'cantidad_personas', 'estado', 'comentario'])]
+#[Fillable(['usuario_id', 'excursion_id', 'fecha', 'cantidad_personas', 'precio_persona', 'estado', 'comentario'])]
 class Reserva extends Model
 {
     public const ESTADOS = ['pendiente', 'confirmada', 'cancelada'];
@@ -24,6 +24,7 @@ class Reserva extends Model
     {
         return [
             'fecha' => 'date',
+            'precio_persona' => 'decimal:2', // precio el día de la reserva (null en las reservas viejas)
         ];
     }
 
@@ -39,10 +40,16 @@ class Reserva extends Model
         return $this->belongsTo(Excursion::class, 'excursion_id');
     }
 
-    /** Total estimado: precio por persona × cantidad de personas. */
+    /**
+     * Total estimado: precio por persona × cantidad de personas.
+     * Usa el precio guardado el día de la reserva (con el descuento, si había oferta);
+     * las reservas viejas, sin ese dato, usan el precio actual de la excursión.
+     */
     public function total(): float
     {
-        return (float) $this->excursion->precio * $this->cantidad_personas;
+        $precio = $this->precio_persona ?? $this->excursion->precio;
+
+        return (float) $precio * $this->cantidad_personas;
     }
 
     public function totalFormateado(): string

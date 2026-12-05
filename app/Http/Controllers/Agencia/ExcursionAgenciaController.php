@@ -152,10 +152,17 @@ class ExcursionAgenciaController extends Controller
             'duracion' => ['nullable', 'string', 'max:50'],
             'ubicacion' => ['nullable', 'string', 'max:150'],
             'cupo_diario' => ['nullable', 'integer', 'min:1', 'max:500'],
+            // Oferta: descuento de 1 a 90 % y, si quiere, hasta qué día vale (hoy o después)
+            'descuento' => ['nullable', 'integer', 'min:1', 'max:90'],
+            'oferta_hasta' => ['nullable', 'date', 'after_or_equal:today'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'disponible' => ['nullable', 'boolean'],
             'quitar_foto' => ['nullable', 'boolean'],
         ]);
+
+        // Sin descuento no hay oferta: la fecha de fin también se borra
+        $datos['descuento'] = $datos['descuento'] ?? null;
+        $datos['oferta_hasta'] = $datos['descuento'] ? ($datos['oferta_hasta'] ?? null) : null;
 
         return Arr::except($datos, ['foto', 'disponible', 'quitar_foto']);
     }

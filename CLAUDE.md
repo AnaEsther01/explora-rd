@@ -53,8 +53,8 @@ Hay una sola tabla `usuarios`, con un campo `rol` que puede ser `turista`, `agen
 Usa estos nombres en español, igual que en la documentación del proyecto.
 - `usuarios`: id, nombre, correo (único), contrasena, telefono, rol. Si es agencia: nombre_comercial, logo, descripcion, whatsapp, direccion.
 - `destinos`: id, nombre, provincia, descripcion, tipo (playa/montaña/ciudad), foto, latitud, longitud (para el mapa).
-- `excursiones`: id, agencia_id (FK → usuarios), destino_id (FK → destinos), tipo (excursion/circuito/paquete), titulo, descripcion, precio DECIMAL(10,2), duracion, ubicacion, cupo_diario (máximo de personas por fecha; NULL = sin límite, agregado el 04/12/2026), disponible.
-- `reservas`: id, usuario_id (FK → usuarios), excursion_id (FK → excursiones), fecha, cantidad_personas, estado (pendiente/confirmada/cancelada), comentario.
+- `excursiones`: id, agencia_id (FK → usuarios), destino_id (FK → destinos), tipo (excursion/circuito/paquete), titulo, descripcion, precio DECIMAL(10,2), duracion, ubicacion, cupo_diario (máximo de personas por fecha; NULL = sin límite, agregado el 04/12/2026), descuento (% 1–90) y oferta_hasta (agregados el 05/12/2026), disponible.
+- `reservas`: id, usuario_id (FK → usuarios), excursion_id (FK → excursiones), fecha, cantidad_personas, precio_persona (precio del día de la reserva, con oferta si había; NULL en las viejas, agregado el 05/12/2026), estado (pendiente/confirmada/cancelada), comentario.
 - Tablas agregadas después del diseño del Paso 5:
   - `solicitudes`: id, usuario_id (FK → usuarios), servicio (asesoria/vehiculo), lugar, fecha_inicio, fecha_fin, cantidad_personas, tipo_vehiculo, telefono, mensaje, estado (pendiente/atendida/cancelada), respuesta. Las atiende el administrador.
   - `resenas`: id, usuario_id (FK → usuarios), excursion_id (FK → excursiones), estrellas (1 a 5), comentario, visible. Solo opina quien tiene una reserva confirmada con fecha pasada; una por turista y excursión.
@@ -84,6 +84,7 @@ Usa estos nombres en español, igual que en la documentación del proyecto.
 14. **Cupos por fecha (04/12/2026):** la agencia pone «Cupo por día» en cada excursión (vacío = sin límite). `Excursion::cuposLibres($fecha)` suma las reservas pendientes y confirmadas de ese día; `ReservaController::store` lo revisa dentro de una transacción con `lockForUpdate`. La ficha muestra el máximo y, al elegir la fecha, pregunta a `GET /excursiones/{slug}/cupos?fecha=` cuántos quedan. Pruebas en `CuposTest`.
 15. **Precios en dólares y euros (04/12/2026):** botón RD$ / US$ / € en el menú (`/moneda/{codigo}`, se guarda en la sesión). `App\Support\Monedas` convierte y formatea; `Excursion::precioVisible()` en las páginas públicas (los paneles y el asistente siguen en RD$ con `precioFormateado()`). Las agencias cobran SIEMPRE en pesos; en US$/€ la ficha dice que es aproximado. Las tasas las escribe el administrador en «Pagos y planes» y se guardan en `storage/app/private/tasas.json` (si no existe, `config/explora.php` → `monedas`). Pruebas en `MonedasTest`.
 16. **Cuenta de la dueña protegida (04/12/2026):** el correo de Ana va en `.env` → `EXPLORA_CORREO_DUENA` (nunca en el código: el repo es público). `Usuario::esDuena()`; esa cuenta no se puede borrar, suspender, quitarle el rol ni cambiarle el correo, y solo ella la edita (`UsuarioAdminController`). Además el modelo `Usuario` tiene un candado en `saving`/`deleting`. En la lista sale «👑 Dueña». Pruebas en `DuenaTest`.
+17. **Ofertas y descuentos (05/12/2026):** la agencia pone «Descuento (%)» y «Válida hasta» en su excursión. `Excursion::enOferta()`, `precioFinal()`, `scopeEnOferta()`; `precioVisible()` ya usa el precio con descuento y `precioAntesVisible()` el de antes (tachado). Etiqueta «-15%» en las tarjetas y la ficha, sección «Ofertas especiales» en la portada y filtro `?ofertas=1` en el catálogo. Cada reserva guarda `precio_persona` al crearse, así `Reserva::total()` no cambia cuando la oferta termina. Pruebas en `OfertasTest`.
 
 ## Etapas de trabajo
 1. Preparación del entorno (Laravel, MySQL, herramientas) ✅
@@ -108,5 +109,5 @@ Publicar gratis (preparado): InfinityFree con subdominio gratis. `scripts\prepar
 Pendiente (solo si lo pido): decidir si se borran `resources/views/welcome.blade.php` y `database/database.sqlite` (no se usan).
 
 ## Pruebas
-- `php artisan test` debe pasar completo antes de dar algo por terminado (183 pruebas de Laravel y 8 de Python al 04/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
+- `php artisan test` debe pasar completo antes de dar algo por terminado (190 pruebas de Laravel y 8 de Python al 04/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
 - Al agregar una función, agregar sus pruebas en `tests/Feature/` y actualizar `PLAN_DE_PRUEBAS.md`.

@@ -175,14 +175,26 @@
             <aside class="col-lg-4">
                 <div class="caja-reserva">
                     <div class="caja-reserva-precio">
-                        <small>{{ __('Desde') }}</small>
+                        @if ($excursion->enOferta())
+                            {{-- Oferta: etiqueta, precio de antes tachado y hasta cuándo vale --}}
+                            <span class="etiqueta-oferta etiqueta-oferta-ficha">
+                                <i class="bi bi-tag-fill"></i> {{ __('Oferta especial') }} -{{ $excursion->descuento }}%
+                            </span>
+                            <small>{{ __('Antes') }} <del>{{ $excursion->precioAntesVisible() }}</del></small>
+                        @else
+                            <small>{{ __('Desde') }}</small>
+                        @endif
                         <strong>{{ $excursion->precioVisible() }}</strong>
                         <small>{{ __('por persona') }}</small>
+                        @if ($excursion->enOferta() && $excursion->oferta_hasta)
+                            <small class="caja-reserva-moneda"><i class="bi bi-calendar-event"></i>
+                                {{ __('Oferta válida hasta el :fecha.', ['fecha' => $excursion->oferta_hasta->locale(app()->getLocale())->isoFormat('LL')]) }}</small>
+                        @endif
                         @if (\App\Support\Monedas::actual() !== \App\Support\Monedas::PREDETERMINADA)
                             {{-- En dólares o euros el precio es aproximado: la agencia cobra en pesos --}}
                             <small class="caja-reserva-moneda">
                                 <i class="bi bi-info-circle"></i>
-                                {{ __('Precio aproximado. La agencia cobra en pesos dominicanos: :precio por persona.', ['precio' => $excursion->precioFormateado()]) }}
+                                {{ __('Precio aproximado. La agencia cobra en pesos dominicanos: :precio por persona.', ['precio' => 'RD$ '.number_format($excursion->precioFinal(), 0, '.', ',')]) }}
                             </small>
                         @endif
                         @if ($excursion->totalResenas())
@@ -222,7 +234,7 @@
                         <div class="mb-3">
                             <label for="consultaPersonas" class="form-label">{{ __('Personas') }}</label>
                             <select class="form-select @error('cantidad_personas') is-invalid @enderror" id="consultaPersonas" name="cantidad_personas"
-                                    data-precio="{{ (float) $excursion->precio }}"
+                                    data-precio="{{ $excursion->precioFinal() }}"
                                     data-tasa="{{ \App\Support\Monedas::todas()[\App\Support\Monedas::actual()]['tasa'] }}"
                                     data-simbolo="{{ \App\Support\Monedas::todas()[\App\Support\Monedas::actual()]['simbolo'] }}">
                                 @for ($i = 1; $i <= 15; $i++)
@@ -241,7 +253,7 @@
                         @endif
                         <div class="caja-reserva-total">
                             <span>{{ __('Total estimado') }}</span>
-                            <strong id="totalEstimado">{{ \App\Support\Monedas::formatear((float) $excursion->precio * $personasElegidas) }}</strong>
+                            <strong id="totalEstimado">{{ \App\Support\Monedas::formatear($excursion->precioFinal() * $personasElegidas) }}</strong>
                         </div>
 
                         @if ($puedeReservar)

@@ -55,6 +55,7 @@ class ReservaController extends Controller
                 'excursion_id' => $excursion->id,
                 'fecha' => $datos['fecha'],
                 'cantidad_personas' => $datos['cantidad_personas'],
+                'precio_persona' => $excursion->precioFinal(), // precio de hoy (con oferta, si hay)
                 'comentario' => $datos['comentario'] ?? null,
                 'estado' => 'pendiente',
             ]);

@@ -37,7 +37,8 @@ Usan una base de datos **temporal** en memoria: no tocan `explora_rd`.
 | `CuposTest.php` | Cupo por fecha: cupos libres (las canceladas no cuentan), reservar con cupo, no pasar del cupo y decir cuántos quedan, fecha llena, aviso y consulta de cupos en la ficha, la agencia pone o quita el cupo, la consulta de cupos no cambia la página a la que se vuelve | 8 |
 | `MonedasTest.php` | Precios en RD$, US$ o €: pesos por defecto, conversión, la moneda elegida se recuerda, aviso de precio aproximado, reservar sigue en pesos, el administrador cambia las tasas | 7 |
 | `DuenaTest.php` | Cuenta de la dueña protegida: nadie la borra, suspende ni edita (otro administrador), ella no pierde el rol ni cambia su correo, candado en el modelo, los demás usuarios siguen normal, etiqueta «👑 Dueña» | 7 |
-| **Total** | | **183 (814 comprobaciones)** — ✅ todas pasan |
+| `OfertasTest.php` | Ofertas: precio con descuento, la oferta vencida se quita sola, ficha y portada con «-15%» y precio tachado, sin ofertas no sale la sección, filtro «Solo ofertas», la reserva guarda el precio con descuento, la agencia pone y quita la oferta | 7 |
+| **Total** | | **190 (848 comprobaciones)** — ✅ todas pasan |
 
 ### Pruebas del programa de Python
 
@@ -106,6 +107,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 | EX-09 | Cupo por fecha | Como agencia: editar el Catamarán y poner «Cupo por día» = 3 → como turista, elegir una fecha y 4 personas → «Solicitar reserva» | La ficha dice «Quedan 3 cupos para esa fecha» y no deja reservar: «Solo quedan 3 cupos para esa fecha» | |
 | EX-10 | Precios en dólares | En el menú, botón «RD$» → «US$ Dólares» → abrir el Catamarán | Precio en US$, aviso «Precio aproximado. La agencia cobra en pesos…» y el total estimado en US$ | |
 | EX-10 | Tasas de cambio | Como administrador: «Pagos y planes» → «Tasas de cambio» → cambiar el dólar → «Guardar tasas» | Los precios en US$ cambian según la tasa nueva | |
+| EX-11 | Poner una oferta | Como agencia: editar una excursión → «Descuento (%)» = 20 y «Válida hasta» = dentro de una semana → Guardar | Sale «-20%» en su tarjeta, el precio de antes tachado y la excursión aparece en «Ofertas especiales» de la portada | |
 | EX-08 | Cambiar precios | Como administrador: «Pagos y planes» → cambiar el precio del plan anual → «Guardar» | La agencia ve el precio nuevo en «Mi plan» | |
 | EX-06 | Los números cambian | Confirmar una reserva como agencia → volver a generar el reporte | Suben «Confirmadas» y los ingresos estimados de esa agencia | |
 
@@ -137,7 +139,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 
 ## 5. Resultados de la revisión técnica (Etapa 8)
 
-- ✅ 183 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
+- ✅ 190 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
 - ✅ `composer audit`: **ninguna vulnerabilidad** conocida en los paquetes.
 - ✅ `php artisan optimize` funciona (la página está lista para el modo rápido de producción).
 - ✅ Todas las páginas revisadas en computadora y celular: nada se sale de la pantalla y la consola no muestra errores.
