@@ -5,6 +5,12 @@
 | Se cambian en el archivo .env sin tocar el código.
 */
 
+// Supabase Storage solo se usa si están sus dos llaves (SUPABASE_S3_KEY y SUPABASE_S3_SECRET).
+// Sin ellas, el programa de S3 pasaría segundos buscando una llave y la página fallaría:
+// mientras falten, los archivos se guardan en el servidor, como antes.
+$hayLlavesS3 = filled(env('SUPABASE_S3_KEY')) && filled(env('SUPABASE_S3_SECRET'));
+$disco = fn (string $elegido, string $siNoHayLlaves) => str_starts_with($elegido, 'supabase') && ! $hayLlavesS3 ? $siNoHayLlaves : $elegido;
+
 return [
     // Número de WhatsApp con código de país, sin espacios ni signos (ej.: 18095550000)
     'whatsapp' => env('EXPLORA_WHATSAPP', '18095550000'),
@@ -16,8 +22,8 @@ return [
     // En la computadora y en InfinityFree: «public» y «local» (carpetas del servidor).
     // En Vercel: «supabase» y «supabase_privado» (Supabase Storage), porque ahí los archivos
     // guardados dentro del contenedor se borran solos.
-    'disco_fotos' => env('EXPLORA_DISCO_FOTOS', 'public'),       // logos y fotos (públicos)
-    'disco_privado' => env('EXPLORA_DISCO_PRIVADO', 'local'),    // comprobantes, tasas y reporte (privados)
+    'disco_fotos' => $disco(env('EXPLORA_DISCO_FOTOS', 'public'), 'public'),      // logos y fotos (públicos)
+    'disco_privado' => $disco(env('EXPLORA_DISCO_PRIVADO', 'local'), 'local'),    // comprobantes, tasas y reporte (privados)
 
     // Solo en Vercel (o un hosting detrás de un «proxy»): confiar en el intermediario que
     // avisa que la visita llegó por https. En InfinityFree y en la computadora queda en false.

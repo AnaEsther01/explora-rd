@@ -86,10 +86,15 @@ class Monedas
     private static function leer(): array
     {
         if (! app()->bound('explora.tasas')) {
-            $disco = Storage::disk(config('explora.disco_privado'));
-            app()->instance('explora.tasas', $disco->exists(self::ARCHIVO)
-                ? (json_decode($disco->get(self::ARCHIVO), true) ?: [])
-                : []);
+            try {
+                $disco = Storage::disk(config('explora.disco_privado'));
+                $tasas = $disco->exists(self::ARCHIVO) ? (json_decode($disco->get(self::ARCHIVO), true) ?: []) : [];
+            } catch (\Throwable $e) {
+                // Si no se pueden leer (por ejemplo, Supabase no responde), se usan las tasas de config/explora.php
+                report($e);
+                $tasas = [];
+            }
+            app()->instance('explora.tasas', $tasas);
         }
 
         return app('explora.tasas');
