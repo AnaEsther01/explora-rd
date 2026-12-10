@@ -9,7 +9,9 @@ use App\Support\Fotos;
 use App\Support\Monedas;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -92,5 +94,28 @@ class NubeTest extends TestCase
             ->assertSuccessful();
 
         $this->assertSame(12, DB::table('destinos')->count());
+    }
+
+    public function test_explora_preparar_crea_los_cajones_una_sola_vez(): void
+    {
+        putenv('SUPABASE_URL=https://proyecto.supabase.co');
+        putenv('SUPABASE_SERVICE_ROLE_KEY=llave-falsa');
+        Http::fake(['*' => Http::sequence()
+            ->push(['name' => 'explorard-publico'], 200)              // el público se crea
+            ->push(['message' => 'The resource already exists'], 409), // el privado ya existía
+        ]);
+
+        try {
+            $this->artisan('explora:preparar')->assertSuccessful();
+            $this->assertTrue(Cache::get('explora.cajones_listos'));
+            Http::assertSentCount(2);
+
+            // La segunda vez ya no le pregunta nada a Supabase
+            $this->artisan('explora:preparar')->assertSuccessful();
+            Http::assertSentCount(2);
+        } finally {
+            putenv('SUPABASE_URL');
+            putenv('SUPABASE_SERVICE_ROLE_KEY');
+        }
     }
 }

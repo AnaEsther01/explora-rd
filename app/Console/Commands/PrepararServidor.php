@@ -6,6 +6,7 @@ use App\Models\Destino;
 use Database\Seeders\ProduccionSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Http;
@@ -51,42 +52,62 @@ class PrepararServidor extends Command
         $contar = fn () => Schema::hasTable('migrations') ? DB::table('migrations')->count() : 0;
         $antes = $contar();
         Artisan::call('migrate', ['--force' => true, '--no-interaction' => true]);
-        if ($contar() === $antes) {
-            $this->info('La base de datos ya estaba al día.');
+        $alDia = $contar() === $antes;
+        $this->info($alDia ? 'La base de datos ya estaba al día.' : 'Migraciones aplicadas.');
 
-            return self::SUCCESS;
-        }
-        $this->info('Migraciones aplicadas.');
-
-        if (Destino::count() === 0) {
+        if (! $alDia && Destino::count() === 0) {
             $this->call('db:seed', ['--class' => ProduccionSeeder::class, '--force' => true]);
             $this->info('Se cargaron los 12 destinos.');
         }
 
-        if (config('explora.disco_fotos') === 'supabase') {
-            $this->crearCajon(config('filesystems.disks.supabase.bucket'), true);
-            $this->crearCajon(config('filesystems.disks.supabase_privado.bucket'), false);
+        // Los cajones se crean una sola vez (se anota en la caché), aunque las llaves de
+        // Supabase Storage se agreguen después de la primera vez que arrancó el servidor.
+        if (config('explora.disco_fotos') === 'supabase' && ! Cache::get('explora.cajones_listos')) {
+            $listos = $this->crearCajon(config('filesystems.disks.supabase.bucket'), true)
+                && $this->crearCajon(config('filesystems.disks.supabase_privado.bucket'), false);
+            if ($listos) {
+                Cache::forever('explora.cajones_listos', true);
+            }
         }
 
         return self::SUCCESS;
     }
 
-    /** Crea un «bucket» de Supabase Storage (si ya existe, Supabase responde con un error que se ignora). */
-    private function crearCajon(string $nombre, bool $publico): void
+    /**
+     * Crea un «bucket» de Supabase Storage. Devuelve true si quedó listo
+     * (creado ahora o ya existía: Supabase responde 409 o «already exists»).
+     */
+    private function crearCajon(string $nombre, bool $publico): bool
     {
         $url = rtrim((string) env('SUPABASE_URL'), '/');
         $llave = (string) env('SUPABASE_SERVICE_ROLE_KEY');
         if ($url === '' || $llave === '') {
             $this->warn("No se pudo crear el cajón «{$nombre}»: faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY.");
 
-            return;
+            return false;
         }
 
-        $respuesta = Http::withToken($llave)->withHeaders(['apikey' => $llave])->timeout(15)
-            ->post($url.'/storage/v1/bucket', ['id' => $nombre, 'name' => $nombre, 'public' => $publico]);
+        try {
+            $respuesta = Http::withToken($llave)->withHeaders(['apikey' => $llave])->timeout(15)
+                ->post($url.'/storage/v1/bucket', ['id' => $nombre, 'name' => $nombre, 'public' => $publico]);
+        } catch (\Throwable $e) {
+            $this->warn("Cajón «{$nombre}»: Supabase no respondió ({$e->getMessage()}).");
 
-        $this->info($respuesta->successful()
-            ? "Cajón «{$nombre}» creado."
-            : "Cajón «{$nombre}»: ya existía o no se pudo crear (código {$respuesta->status()}).");
+            return false;
+        }
+
+        if ($respuesta->successful()) {
+            $this->info("Cajón «{$nombre}» creado.");
+
+            return true;
+        }
+        if ($respuesta->status() === 409 || str_contains(strtolower($respuesta->body()), 'already exists')) {
+            $this->info("Cajón «{$nombre}» ya existía.");
+
+            return true;
+        }
+        $this->warn("Cajón «{$nombre}»: no se pudo crear (código {$respuesta->status()}).");
+
+        return false;
     }
 }

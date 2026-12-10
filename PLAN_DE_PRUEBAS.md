@@ -38,7 +38,8 @@ Usan una base de datos **temporal** en memoria: no tocan `explora_rd`.
 | `MonedasTest.php` | Precios en RD$, US$ o €: pesos por defecto, conversión, la moneda elegida se recuerda, aviso de precio aproximado, reservar sigue en pesos, el administrador cambia las tasas | 7 |
 | `DuenaTest.php` | Cuenta de la dueña protegida: nadie la borra, suspende ni edita (otro administrador), ella no pierde el rol ni cambia su correo, candado en el modelo, los demás usuarios siguen normal, etiqueta «👑 Dueña» | 7 |
 | `OfertasTest.php` | Ofertas: precio con descuento, la oferta vencida se quita sola, ficha y portada con «-15%» y precio tachado, sin ofertas no sale la sección, filtro «Solo ofertas», la reserva guarda el precio con descuento, la agencia pone y quita la oferta | 7 |
-| **Total** | | **190 (848 comprobaciones)** — ✅ todas pasan |
+| `NubeTest.php` | Modo nube (Vercel + Supabase, con discos falsos): fotos y logos van a Supabase, `/storage/...` manda a la foto en Supabase, comprobantes y tasas van al cajón privado, el reporte se lee de ahí, `explora:preparar` no repite el trabajo y crea los cajones una sola vez | 6 |
+| **Total** | | **196 (874 comprobaciones)** — ✅ todas pasan |
 
 ### Pruebas del programa de Python
 
@@ -139,7 +140,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 
 ## 5. Resultados de la revisión técnica (Etapa 8)
 
-- ✅ 190 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
+- ✅ 196 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
 - ✅ `composer audit`: **ninguna vulnerabilidad** conocida en los paquetes.
 - ✅ `php artisan optimize` funciona (la página está lista para el modo rápido de producción).
 - ✅ Todas las páginas revisadas en computadora y celular: nada se sale de la pantalla y la consola no muestra errores.
