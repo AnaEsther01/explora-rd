@@ -86,6 +86,8 @@ Usa estos nombres en español, igual que en la documentación del proyecto.
 16. **Cuenta de la dueña protegida (04/12/2026):** el correo de Ana va en `.env` → `EXPLORA_CORREO_DUENA` (nunca en el código: el repo es público). `Usuario::esDuena()`; esa cuenta no se puede borrar, suspender, quitarle el rol ni cambiarle el correo, y solo ella la edita (`UsuarioAdminController`). Además el modelo `Usuario` tiene un candado en `saving`/`deleting`. En la lista sale «👑 Dueña». Pruebas en `DuenaTest`.
 17. **Ofertas y descuentos (05/12/2026):** la agencia pone «Descuento (%)» y «Válida hasta» en su excursión. `Excursion::enOferta()`, `precioFinal()`, `scopeEnOferta()`; `precioVisible()` ya usa el precio con descuento y `precioAntesVisible()` el de antes (tachado). Etiqueta «-15%» en las tarjetas y la ficha, sección «Ofertas especiales» en la portada y filtro `?ofertas=1` en el catálogo. Cada reserva guarda `precio_persona` al crearse, así `Reserva::total()` no cambia cuando la oferta termina. Pruebas en `OfertasTest`.
 
+18. **Precios para unirse como agencia (10/12/2026):** `partials/precios-agencias.blade.php` muestra los planes (de la tabla `planes`) en la portada (sección «¿Tienes una agencia?»), en `/agencias` y, en versión corta, en el registro de agencia. El precio grande sale en la moneda elegida en el menú y debajo en la otra (en pesos → «≈ US$»; en US$/€ → «RD$», lo que se paga de verdad), con los 30 días gratis. Pruebas en `PreciosAgenciasTest`.
+
 ## Etapas de trabajo
 1. Preparación del entorno (Laravel, MySQL, herramientas) ✅
 2. Base de datos (migraciones, modelos, seeders) ✅
@@ -111,5 +113,5 @@ Publicar gratis (preparado): InfinityFree con subdominio gratis. `scripts\prepar
 Pendiente (solo si lo pido): decidir si se borran `resources/views/welcome.blade.php` y `database/database.sqlite` (no se usan).
 
 ## Pruebas
-- `php artisan test` debe pasar completo antes de dar algo por terminado (196 pruebas de Laravel y 8 de Python al 10/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
+- `php artisan test` debe pasar completo antes de dar algo por terminado (202 pruebas de Laravel y 8 de Python al 10/12/2026). Usa SQLite en memoria: no toca `explora_rd`.
 - Al agregar una función, agregar sus pruebas en `tests/Feature/` y actualizar `PLAN_DE_PRUEBAS.md`.

@@ -1229,3 +1229,11 @@ button.pastilla-filtro { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Precios de los planes para agencias (portada, /agencias y registro) ---------- */
+.precios-agencias .tarjeta-plan { color: var(--azul); box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+.precios-agencias .row { margin-top: .6rem; }   /* espacio para la cinta «Ahorras…» */
+.precio-otra-moneda { color: var(--gris-texto); font-size: .9rem; }
+.precios-agencias-nota { color: rgba(255, 255, 255, .85); font-size: .9rem; margin: 1rem 0 0; }
+.precios-agencias-corto { background: var(--arena-clara); border: 1.5px solid var(--arena); border-radius: 12px; padding: .8rem 1rem; margin-bottom: 1rem; font-size: .9rem; color: var(--azul); }
+.precios-agencias-corto .precio-otra-moneda { font-size: .85rem; }

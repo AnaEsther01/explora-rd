@@ -524,5 +524,19 @@
     "Descuentos por tiempo limitado": "Réductions pour une durée limitée",
     "Aprovecha estas experiencias con precio rebajado por las agencias.": "Profitez de ces expériences à prix réduit par les agences.",
     "Ver todas las ofertas": "Voir toutes les offres",
-    "Solo ofertas": "Offres uniquement"
+    "Solo ofertas": "Offres uniquement",
+    "mes": "mois",
+    "año": "an",
+    ":n meses": ":n mois",
+    "Plan mensual": "Forfait mensuel",
+    "Plan anual": "Forfait annuel",
+    "Plan de :n meses": "Forfait de :n mois",
+    "Ahorras :monto": "Vous économisez :monto",
+    "Sale a :monto al mes.": "Soit :monto par mois.",
+    "Pagas mes por mes, sin contrato.": "Vous payez mois par mois, sans engagement.",
+    "Los primeros :dias días son gratis.": "Les :dias premiers jours sont gratuits.",
+    "Después eliges un plan:": "Ensuite, vous choisissez un forfait :",
+    "Se paga por transferencia en pesos dominicanos.": "Le paiement se fait par virement en pesos dominicains.",
+    "El precio en :moneda es aproximado.": "Le prix en :moneda est approximatif.",
+    "Prueba gratis, publica tus excursiones y recibe clientes por WhatsApp.": "Essayez gratuitement, publiez vos excursions et recevez des clients sur WhatsApp."
 }

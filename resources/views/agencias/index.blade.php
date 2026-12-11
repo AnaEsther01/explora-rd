@@ -47,11 +47,17 @@
         </div>
 
         <div class="banda-unete mt-5">
-            <div>
-                <h2>{{ __('¿Tienes una agencia de turismo?') }}</h2>
-                <p class="mb-0">{{ __('Crea tu perfil gratis, publica tus excursiones y recibe clientes por WhatsApp.') }}</p>
+            <div class="row align-items-center g-4 w-100 m-0">
+                <div class="col-lg-5 ps-lg-0">
+                    <h2>{{ __('¿Tienes una agencia de turismo?') }}</h2>
+                    <p>{{ __('Prueba gratis, publica tus excursiones y recibe clientes por WhatsApp.') }}</p>
+                    <a href="{{ route('registro', ['tipo' => 'agencia']) }}" class="btn btn-arena btn-lg">{{ __('Únete como agencia') }}</a>
+                </div>
+                <div class="col-lg-7 pe-lg-0">
+                    {{-- Precios de los planes en pesos y en dólares --}}
+                    @include('partials.precios-agencias')
+                </div>
             </div>
-            <a href="{{ route('registro', ['tipo' => 'agencia']) }}" class="btn btn-arena btn-lg">{{ __('Únete como agencia') }}</a>
         </div>
     </div>
 </section>

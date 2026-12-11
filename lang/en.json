@@ -519,5 +519,19 @@
     "Descuentos por tiempo limitado": "Limited-time discounts",
     "Aprovecha estas experiencias con precio rebajado por las agencias.": "Enjoy these experiences at prices reduced by the agencies.",
     "Ver todas las ofertas": "See all offers",
-    "Solo ofertas": "Offers only"
+    "Solo ofertas": "Offers only",
+    "mes": "month",
+    "año": "year",
+    ":n meses": ":n months",
+    "Plan mensual": "Monthly plan",
+    "Plan anual": "Yearly plan",
+    "Plan de :n meses": ":n-month plan",
+    "Ahorras :monto": "You save :monto",
+    "Sale a :monto al mes.": "Works out to :monto per month.",
+    "Pagas mes por mes, sin contrato.": "Pay month by month, no contract.",
+    "Los primeros :dias días son gratis.": "The first :dias days are free.",
+    "Después eliges un plan:": "Then you choose a plan:",
+    "Se paga por transferencia en pesos dominicanos.": "Payment is by bank transfer in Dominican pesos.",
+    "El precio en :moneda es aproximado.": "The price in :moneda is approximate.",
+    "Prueba gratis, publica tus excursiones y recibe clientes por WhatsApp.": "Try it for free, publish your excursions and get customers on WhatsApp."
 }

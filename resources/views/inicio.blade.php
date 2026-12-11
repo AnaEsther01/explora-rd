@@ -298,14 +298,16 @@
      ========================================================= --}}
 <section id="agencias" class="seccion-agencias">
     <div class="container">
-        <div class="row align-items-center g-4">
-            <div class="col-lg-8">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-5">
                 <span class="seccion-etiqueta etiqueta-clara">{{ __('Para agencias turísticas') }}</span>
                 <h2 class="seccion-titulo text-white">{{ __('¿Tienes una agencia? Promociónate en Explora RD') }}</h2>
-                <p class="mb-0 texto-claro">{{ __('Crea tu perfil con logo, fotos y videos, publica tus excursiones y paquetes con precios y disponibilidad, recibe clientes por WhatsApp y gestiona tus reservas desde tu propio panel.') }}</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
+                <p class="texto-claro">{{ __('Crea tu perfil con logo, fotos y videos, publica tus excursiones y paquetes con precios y disponibilidad, recibe clientes por WhatsApp y gestiona tus reservas desde tu propio panel.') }}</p>
                 <a href="{{ route('registro', ['tipo' => 'agencia']) }}" class="btn btn-arena btn-lg">{{ __('Únete como agencia') }}</a>
+            </div>
+            <div class="col-lg-7">
+                {{-- Precios de los planes en pesos y en dólares --}}
+                @include('partials.precios-agencias')
             </div>
         </div>
     </div>

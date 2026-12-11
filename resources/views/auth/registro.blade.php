@@ -31,6 +31,9 @@
 
         {{-- Datos de la agencia (solo se ven si elige «Soy agencia») --}}
         <div id="camposAgencia" class="campos-agencia {{ $tipo === 'agencia' ? '' : 'd-none' }}">
+            {{-- Cuánto cuesta publicar (en pesos y en dólares) --}}
+            @include('partials.precios-agencias', ['corto' => true])
+
             <div class="mb-3">
                 <label for="nombre_comercial" class="form-label">{{ __('Nombre de la agencia') }}</label>
                 <input type="text" id="nombre_comercial" name="nombre_comercial" value="{{ old('nombre_comercial') }}"
