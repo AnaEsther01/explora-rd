@@ -151,26 +151,26 @@ class AdministradorTest extends TestCase
         $this->actingAs($this->admin());
 
         $this->post('/admin/destinos', [
-            'nombre' => 'Las Terrenas', 'provincia' => 'Samaná', 'tipo' => 'playa',
+            'nombre' => 'Cayo Levantado', 'provincia' => 'Samaná', 'tipo' => 'playa',
             'descripcion' => 'Playas y ambiente internacional. Un pueblo de pescadores con playas de arena dorada.',
             'actividades' => "Playa Bonita\nPlaya Cosón\n\nSalto El Limón",
             'foto' => UploadedFile::fake()->image('terrenas.png', 1200, 800),
         ])->assertRedirect(route('admin.destinos.index'));
 
-        $destino = Destino::where('nombre', 'Las Terrenas')->firstOrFail();
-        $this->assertSame('las-terrenas', $destino->slug);
+        $destino = Destino::where('nombre', 'Cayo Levantado')->firstOrFail();
+        $this->assertSame('cayo-levantado', $destino->slug);
         $this->assertSame(['Playa Bonita', 'Playa Cosón', 'Salto El Limón'], $destino->actividades);
         $this->assertStringStartsWith('storage/destinos/', $destino->foto);
-        $this->get('/destinos/las-terrenas')->assertOk()->assertSee('Playa Cosón');
+        $this->get('/destinos/cayo-levantado')->assertOk()->assertSee('Playa Cosón');
 
-        $this->put('/admin/destinos/las-terrenas', [
-            'nombre' => 'Las Terrenas', 'provincia' => 'Samaná', 'tipo' => 'playa',
+        $this->put('/admin/destinos/cayo-levantado', [
+            'nombre' => 'Cayo Levantado', 'provincia' => 'Samaná', 'tipo' => 'playa',
             'descripcion' => 'Descripción nueva.', 'actividades' => 'Kitesurf',
         ]);
         $this->assertSame(['Kitesurf'], $destino->fresh()->actividades);
 
-        $this->delete('/admin/destinos/las-terrenas')->assertSessionHas('exito');
-        $this->assertDatabaseMissing('destinos', ['nombre' => 'Las Terrenas']);
+        $this->delete('/admin/destinos/cayo-levantado')->assertSessionHas('exito');
+        $this->assertDatabaseMissing('destinos', ['nombre' => 'Cayo Levantado']);
     }
 
     public function test_no_se_borra_un_destino_con_excursiones_ni_se_repite_el_nombre(): void

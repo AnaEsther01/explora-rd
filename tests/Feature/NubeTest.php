@@ -93,7 +93,7 @@ class NubeTest extends TestCase
             ->expectsOutput('La base de datos ya estaba al día.')
             ->assertSuccessful();
 
-        $this->assertSame(12, DB::table('destinos')->count());
+        $this->assertSame(20, DB::table('destinos')->count());
     }
 
     public function test_explora_preparar_crea_los_cajones_una_sola_vez(): void

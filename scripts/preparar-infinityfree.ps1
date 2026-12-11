@@ -8,7 +8,7 @@
 #  Crea la carpeta  publicar\  con:
 #     explora-rd\                     lo que se sube a htdocs (archivos listos)
 #     explora-rd-infinityfree.zip     lo mismo, comprimido
-#     base_de_datos.sql               las tablas y los 12 destinos, para phpMyAdmin
+#     base_de_datos.sql               las tablas y los 20 destinos, para phpMyAdmin
 #
 #  No cambia nada del proyecto: trabaja sobre una copia.
 # =====================================================================
@@ -147,7 +147,7 @@ EXPLORA_IA_MODELO=claude-opus-5-5
 "@
 [IO.File]::WriteAllText((Join-Path $destino '.env'), $env, [Text.UTF8Encoding]::new($false))
 
-Write-Host "4/5 Preparando la base de datos (tablas + los 12 destinos)..." -ForegroundColor Cyan
+Write-Host "4/5 Preparando la base de datos (tablas + los 20 destinos)..." -ForegroundColor Cyan
 $mysqlBin = (Get-ChildItem 'C:\wamp64\bin\mysql' -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName + '\bin'
 $baseTemporal = 'explora_rd_publicar'
 & "$mysqlBin\mysql.exe" -u root -e "DROP DATABASE IF EXISTS $baseTemporal; CREATE DATABASE $baseTemporal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
@@ -168,7 +168,7 @@ if ($LASTEXITCODE -ne 0) { throw 'mysqldump falló.' }
 # Compatibilidad con MariaDB (la que suelen usar los hostings gratuitos)
 $texto = [IO.File]::ReadAllText($sql)
 $texto = $texto -replace "/\*!80016 DEFAULT ENCRYPTION='N' \*/", '' -replace 'utf8mb4_0900_ai_ci', 'utf8mb4_unicode_ci'
-[IO.File]::WriteAllText($sql, "-- Explora RD: tablas y los 12 destinos. Importar en phpMyAdmin (pestaña «Importar»).`n" + $texto, [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($sql, "-- Explora RD: tablas y los 20 destinos. Importar en phpMyAdmin (pestaña «Importar»).`n" + $texto, [Text.UTF8Encoding]::new($false))
 
 Write-Host "5/5 Comprimiendo..." -ForegroundColor Cyan
 $zip = Join-Path $publicar 'explora-rd-infinityfree.zip'

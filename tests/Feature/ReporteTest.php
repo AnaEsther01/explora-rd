@@ -46,7 +46,7 @@ class ReporteTest extends TestCase
         $datos = Estadisticas::calcular();
 
         $this->assertSame(2, $datos['totales']['turistas']);
-        $this->assertSame(12, $datos['totales']['destinos']);
+        $this->assertSame(20, $datos['totales']['destinos']);
         $this->assertSame(\App\Models\Reserva::count(), array_sum($datos['reservas_por_estado']));
         $this->assertCount(12, $datos['reservas_por_mes']);
 

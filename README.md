@@ -10,7 +10,7 @@ Proyecto de **Ana Esther Hernández Hernández** — 5to A, Politécnico Cristia
 
 | Para… | Puede… |
 |---|---|
-| **Turistas** | Explorar 12 destinos (también en un **mapa**), buscar excursiones por destino, categoría, tipo, precio y **mejor valoradas**, ver la ficha de cada una, escribir a la agencia por WhatsApp, **solicitar reservas** y cancelarlas, ver los precios en **pesos, dólares o euros**, guardar excursiones en **favoritos** ❤️, dejar **reseñas con estrellas** de las excursiones que ya hizo, y pedir **asesorías de viaje** y **renta de vehículos**. |
+| **Turistas** | Explorar 20 destinos (también en un **mapa**), buscar excursiones por destino, categoría, tipo, precio y **mejor valoradas**, ver la ficha de cada una, escribir a la agencia por WhatsApp, **solicitar reservas** y cancelarlas, ver los precios en **pesos, dólares o euros**, guardar excursiones en **favoritos** ❤️, dejar **reseñas con estrellas** de las excursiones que ya hizo, y pedir **asesorías de viaje** y **renta de vehículos**. |
 | **Agencias** | Tener su **perfil público** (logo, presentación, fotos, videos, contacto y WhatsApp), **publicar excursiones y paquetes** (con un **cupo de personas por día** y **ofertas con descuento**), **confirmar o rechazar reservas** desde su panel privado, ver cuántas veces guardaron sus excursiones y su **calificación promedio**, y **pagar su plan** (mensual o anual) desde «Mi plan». |
 | **Administrador** | Gestionar **usuarios y agencias** (crear, editar, suspender, borrar), **destinos** (fotos, descripción, actividades, traducciones y **ubicación en el mapa**), **moderar excursiones y reseñas**, **supervisar todas las reservas**, **atender las solicitudes** de asesoría y renta de vehículos, **aprobar los pagos** de las agencias y cambiar los **precios de los planes**, y ver el **reporte de estadísticas con gráficas** (hecho en Python). |
 
@@ -19,7 +19,7 @@ Proyecto de **Ana Esther Hernández Hernández** — 5to A, Politécnico Cristia
 | Página | Dirección | Qué tiene |
 |---|---|---|
 | Inicio | `/` | Portada tropical, buscador con pestañas, destinos, excursiones, circuitos, servicios, galería, preguntas frecuentes y contacto |
-| Destinos | `/destinos` | Los 12 destinos con filtro por tipo y **mapa interactivo** |
+| Destinos | `/destinos` | Los 20 destinos con filtro por tipo y **mapa interactivo** |
 | Un destino | `/destinos/jarabacoa` | Fotos, descripción, qué hacer, excursiones, **mapa pequeño** y «Cómo llegar» |
 | Excursiones | `/excursiones` | Catálogo con buscador, filtros y orden (precio o mejor valoradas) |
 | Una excursión | `/excursiones/catamaran-a-isla-saona` | Ficha, reserva, WhatsApp, favoritos y **opiniones de viajeros** |

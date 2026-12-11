@@ -57,3 +57,15 @@ img/asesorias.jpg                        Anastasia Shuraeva               https:
   (FOTO ILUSTRATIVA: pareja planeando un viaje con un mapa)
 img/renta-vehiculos.jpg                  Edgar Del Valle                  https://www.pexels.com/photo/6220888/
   (FOTO ILUSTRATIVA: jeepeta entre palmeras, lugar no indicado)
+
+Fotos de los destinos nuevos (descargadas el 11/12/2026)
+---------------------------------------  -------------------------------  ----------------------------------------------
+img/destinos/las-terrenas.jpg            Victor Rosario                   https://unsplash.com/photos/leElu-nPGxU
+img/destinos/isla-saona.jpg              Stefan Hale                      https://unsplash.com/photos/yaokuqSaT5s
+img/destinos/bayahibe.jpg                Asael Peña                       https://unsplash.com/photos/AL9NhMQnFdE
+img/destinos/cabarete.jpg                Manuela Martinez                 https://unsplash.com/photos/KLKnjRYrI4I
+img/destinos/los-haitises.jpg            Jeffrey Valenzuela               https://unsplash.com/photos/kCIZXkGttiA
+  (cueva en el Parque Nacional Los Haitises)
+img/destinos/lago-enriquillo.jpg         Victor Rosario                   https://unsplash.com/photos/nsUkxpZ1Tfk
+img/destinos/salto-del-limon.jpg         Joaquin Reyes Ramos              https://www.pexels.com/photo/32027250/
+  (Pico Duarte: sin foto todavía; usa el marcador hasta tener una propia o con permiso)

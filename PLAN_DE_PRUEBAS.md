@@ -40,7 +40,8 @@ Usan una base de datos **temporal** en memoria: no tocan `explora_rd`.
 | `OfertasTest.php` | Ofertas: precio con descuento, la oferta vencida se quita sola, ficha y portada con «-15%» y precio tachado, sin ofertas no sale la sección, filtro «Solo ofertas», la reserva guarda el precio con descuento, la agencia pone y quita la oferta | 7 |
 | `NubeTest.php` | Modo nube (Vercel + Supabase, con discos falsos): fotos y logos van a Supabase, `/storage/...` manda a la foto en Supabase, comprobantes y tasas van al cajón privado, el reporte se lee de ahí, `explora:preparar` no repite el trabajo y crea los cajones una sola vez | 6 |
 | `PreciosAgenciasTest.php` | Precios de los planes en «Únete como agencia»: portada, `/agencias` y registro en pesos y en dólares, en US$ el precio grande sale en dólares y debajo en pesos, cambio de precio del administrador, inglés y francés | 6 |
-| **Total** | | **202 (895 comprobaciones)** — ✅ todas pasan |
+| `DestinosNuevosTest.php` | Los 8 destinos agregados el 11/12/2026: completos (ubicación, actividades, inglés y francés, foto con crédito), su página, traducidos, la migración los agrega a la página publicada sin tocar lo que editó el administrador y no hace nada en una base vacía | 5 |
+| **Total** | | **207 (959 comprobaciones)** — ✅ todas pasan |
 
 ### Pruebas del programa de Python
 
@@ -141,7 +142,7 @@ Marca la última columna al probar. Cuentas de prueba: ver `database/seeders/Usu
 
 ## 5. Resultados de la revisión técnica (Etapa 8)
 
-- ✅ 202 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
+- ✅ 207 pruebas de Laravel y 8 de Python pasan (eran 81 al terminar la Etapa 8; el resto se agregó con las funciones nuevas).
 - ✅ `composer audit`: **ninguna vulnerabilidad** conocida en los paquetes.
 - ✅ `php artisan optimize` funciona (la página está lista para el modo rápido de producción).
 - ✅ Todas las páginas revisadas en computadora y celular: nada se sale de la pantalla y la consola no muestra errores.

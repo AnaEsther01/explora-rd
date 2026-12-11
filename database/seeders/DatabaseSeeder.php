@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             DestinoSeeder::class,
             TraduccionDestinoSeeder::class,
             UbicacionDestinoSeeder::class,
+            DestinosNuevosSeeder::class,   // los 8 lugares agregados el 11/12/2026
             ExcursionSeeder::class,
             ReservaSeeder::class,
             SolicitudSeeder::class,

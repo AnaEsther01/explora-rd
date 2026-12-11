@@ -29,7 +29,7 @@ powershell -ExecutionPolicy Bypass -File scripts\preparar-infinityfree.ps1
 Crea la carpeta **`publicar\`** con:
 - `explora-rd\` → los archivos que vas a subir (con `vendor` sin las herramientas de pruebas, un `.htaccess` especial y un `.env` de producción con una clave secreta nueva).
 - `explora-rd-infinityfree.zip` → lo mismo, comprimido.
-- `base_de_datos.sql` → las tablas y los **12 destinos** (con traducciones y mapa). **Sin** cuentas ni excursiones de prueba.
+- `base_de_datos.sql` → las tablas y los **20 destinos** (con traducciones y mapa). **Sin** cuentas ni excursiones de prueba.
 
 ⚠️ `publicar\` tiene contraseñas cuando la completes: no la compartas ni la subas a GitHub (ya está en `.gitignore`).
 

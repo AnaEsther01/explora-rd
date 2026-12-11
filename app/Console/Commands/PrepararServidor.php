@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Http;
  *
  * Lo corre el contenedor de Vercel cada vez que arranca (ver Dockerfile.vercel):
  *  1. Crea las tablas que falten (migraciones). Si no hay nada nuevo, termina rápido.
- *  2. Si la base de datos está vacía, carga los 12 destinos (ProduccionSeeder).
+ *  2. Si la base de datos está vacía, carga los 20 destinos (ProduccionSeeder).
  *  3. Si las fotos van a Supabase, crea sus dos «cajones» (público y privado) si no existen.
  */
 class PrepararServidor extends Command
@@ -57,7 +57,7 @@ class PrepararServidor extends Command
 
         if (! $alDia && Destino::count() === 0) {
             $this->call('db:seed', ['--class' => ProduccionSeeder::class, '--force' => true]);
-            $this->info('Se cargaron los 12 destinos.');
+            $this->info('Se cargaron los 20 destinos.');
         }
 
         // Los cajones se crean una sola vez (se anota en la caché), aunque las llaves de
